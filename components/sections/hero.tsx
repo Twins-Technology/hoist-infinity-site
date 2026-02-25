@@ -110,7 +110,7 @@ export function Hero({ locale, dict }: HeroProps) {
           <Button
             asChild
             size="lg"
-            className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-base px-8 py-6"
+            className="bg-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/40 font-semibold text-base px-8 py-6 border border-primary-foreground/20"
           >
             <Link href={`/${locale}/quote`}>
               {dict.hero.cta1}
