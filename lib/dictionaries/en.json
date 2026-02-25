@@ -1,9 +1,9 @@
 {
   "meta": {
     "siteName": "Hoist Infinity",
-    "siteDescription": "Hoist Infinity - Crane Rental & Heavy Lifting Services in Saudi Arabia - Riyadh, Jeddah, Dammam",
-    "homeTitle": "Hoist Infinity | Crane Rental & Heavy Lifting in Saudi Arabia",
-    "servicesTitle": "Hoist Infinity | Our Services",
+    "siteDescription": "Hoist Infinity - Elevators, Escalators, Low Current & Security Systems in Saudi Arabia - Supply, Install & Maintain",
+    "homeTitle": "Hoist Infinity | Elevators & Escalators in Saudi Arabia",
+    "servicesTitle": "Hoist Infinity | Elevator & Escalator Services",
     "projectsTitle": "Hoist Infinity | Our Projects",
     "aboutTitle": "Hoist Infinity | About Us",
     "contactTitle": "Hoist Infinity | Contact Us",
@@ -20,8 +20,8 @@
     "switchLang": "العربية"
   },
   "hero": {
-    "title": "Heavy Lifting & Crane Rental Solutions in Saudi Arabia",
-    "subtitle": "Professional crane rental, heavy lifting, transport, and installation services in Riyadh, Jeddah, and Dammam with the highest safety and quality standards",
+    "title": "Elevators, Escalators & Integrated Building Solutions in Saudi Arabia",
+    "subtitle": "Professional elevator and escalator supply, installation, maintenance, plus low-current systems and security solutions in Riyadh, Jeddah, and Dammam",
     "cta1": "Request a Quote",
     "cta2": "Call Now"
   },
@@ -33,7 +33,7 @@
   },
   "services": {
     "title": "Our Services",
-    "subtitle": "Comprehensive heavy lifting and transport solutions",
+    "subtitle": "Complete elevator, escalator, and building systems solutions",
     "learnMore": "Learn More",
     "allServices": "All Services",
     "overview": "Overview",
@@ -57,24 +57,24 @@
   },
   "about": {
     "title": "About Us",
-    "subtitle": "Your trusted partner in heavy lifting and crane rental",
+    "subtitle": "Your trusted partner in elevators, escalators, and building systems",
     "storyTitle": "Our Story",
-    "story": "Hoist Infinity was founded to provide integrated heavy lifting solutions that meet the growing Saudi market's needs. Since our inception, we have maintained the highest safety and quality standards, investing in state-of-the-art equipment and trained professionals to be the preferred choice for our clients in construction, oil & gas, and industrial sectors.",
+    "story": "Hoist Infinity was founded to provide integrated elevator and escalator solutions that meet the growing Saudi market's needs. Since our inception, we have maintained the highest safety and quality standards, investing in cutting-edge equipment and trained professionals to be the preferred choice for our clients in commercial, residential, hospitality, and industrial sectors.",
     "missionTitle": "Our Mission",
-    "mission": "To provide safe, reliable, and efficient heavy lifting solutions that contribute to the success of our clients' projects across Saudi Arabia.",
+    "mission": "To provide safe, reliable, and efficient elevator, escalator, and building systems solutions that contribute to the success of our clients' projects across Saudi Arabia.",
     "visionTitle": "Our Vision",
-    "vision": "To be the leading company in heavy lifting services and crane rental in the Gulf region.",
+    "vision": "To be the leading provider of vertical transportation and building systems solutions in the Gulf region.",
     "certTitle": "Certifications & Standards",
-    "certDesc": "We hold ISO certifications and comply with international safety standards including OSHA and ISO 9001:2015 across all operations.",
+    "certDesc": "We hold ISO certifications and comply with international safety standards including EN 81, OSHA, and ISO 9001:2015 across all operations.",
     "whyTitle": "Why Choose Hoist Infinity?",
-    "why1Title": "Certified Expertise",
-    "why1Desc": "Qualified team with internationally recognized professional certifications in lifting and operations",
-    "why2Title": "Modern Fleet",
-    "why2Desc": "Latest cranes and equipment regularly maintained for optimal performance",
-    "why3Title": "Nationwide Coverage",
-    "why3Desc": "Serving all major cities in the Kingdom: Riyadh, Jeddah, Dammam",
-    "why4Title": "24/7 Support",
-    "why4Desc": "Support team available around the clock for your emergency needs"
+    "why1Title": "Expert Team",
+    "why1Desc": "Certified technicians with international training in elevator, escalator, and security systems",
+    "why2Title": "Quality Equipment",
+    "why2Desc": "Latest elevators and escalators from leading international manufacturers",
+    "why3Title": "Comprehensive Coverage",
+    "why3Desc": "Serving all major cities: Riyadh, Jeddah, Dammam with maintenance and support",
+    "why4Title": "Emergency Support",
+    "why4Desc": "24/7 maintenance and emergency response team for critical situations"
   },
   "contact": {
     "title": "Contact Us",
@@ -142,26 +142,26 @@
   "faq": {
     "title": "Frequently Asked Questions",
     "subtitle": "Answers to the most common questions about our services",
-    "q1": "What types of cranes do you offer?",
-    "a1": "We provide mobile cranes with capacities ranging from 25 to 500 tons, tower cranes, crawler cranes, and specialized lifting equipment tailored to project requirements.",
+    "q1": "What elevator and escalator brands do you work with?",
+    "a1": "We partner with leading international manufacturers including Otis, Schindler, Kone, and ThyssenKrupp to provide high-quality equipment suited to your building requirements.",
     "q2": "Do you cover all regions of Saudi Arabia?",
-    "a2": "Yes, we have main offices in Riyadh, Jeddah, and Dammam, and provide services throughout the Kingdom of Saudi Arabia.",
-    "q3": "How long does it take to get a quote?",
-    "a3": "We commit to responding to quote requests within 24 business hours. For urgent projects, you can contact us directly.",
-    "q4": "Do you have certified safety credentials?",
-    "a4": "Yes, we hold ISO 9001:2015 certification and comply with OSHA safety standards. All our operators have approved training and professional certifications.",
-    "q5": "Do you provide equipment maintenance?",
-    "a5": "Yes, we offer regular and emergency maintenance for all types of cranes and heavy equipment, as well as inspection and audit services.",
-    "q6": "What payment terms are available?",
-    "a6": "We offer flexible payment options including prepayment, installments, and payment upon completion. Terms are determined based on the project's nature and duration."
+    "a2": "Yes, we have main offices in Riyadh, Jeddah, and Dammam, and provide installation and maintenance services throughout the Kingdom of Saudi Arabia.",
+    "q3": "How long does the elevator installation take?",
+    "a3": "Installation time depends on the building structure and elevator complexity. Typically, a standard installation takes 2-4 months. We provide detailed timelines during the planning phase.",
+    "q4": "Do you provide maintenance contracts?",
+    "a4": "Yes, we offer comprehensive maintenance contracts with scheduled service visits, emergency support 24/7, and genuine spare parts included in the package.",
+    "q5": "Can you modernize old elevators and escalators?",
+    "a5": "Yes, we specialize in modernization services to upgrade old equipment. We can improve performance, efficiency, and safety while maintaining structural integrity.",
+    "q6": "What security and low-current systems do you install?",
+    "a6": "We install access control systems, surveillance cameras, alarm systems, smart locks, and building network infrastructure tailored to your facility requirements."
   },
   "cta": {
-    "title": "Ready to Start Your Project?",
-    "subtitle": "Contact us today and get a free, customized quote for your needs",
-    "button": "Get a Free Quote"
+    "title": "Ready to Elevate Your Building?",
+    "subtitle": "Contact us today for expert elevator, escalator, and security system solutions",
+    "button": "Request a Consultation"
   },
   "footer": {
-    "description": "Hoist Infinity - Crane Rental & Heavy Lifting Services - Your trusted partner in Saudi Arabia",
+    "description": "Hoist Infinity - Elevators, Escalators & Building Systems - Your trusted partner in Saudi Arabia",
     "quickLinks": "Quick Links",
     "ourServices": "Our Services",
     "contactUs": "Contact Us",
