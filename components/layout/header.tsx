@@ -38,7 +38,7 @@ export function Header({ locale, dict }: HeaderProps) {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled
           ? "bg-card/95 backdrop-blur-md shadow-md border-b border-border"
-          : "bg-white/80 backdrop-blur-md shadow-sm"
+          : "bg-white/50 backdrop-blur-md shadow-sm"
       }`}
     >
       <div className="mx-auto max-w-7xl flex items-center justify-between px-4 py-3 lg:px-8">
