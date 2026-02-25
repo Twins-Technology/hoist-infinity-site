@@ -5,6 +5,7 @@
     "homeTitle": "Hoist Infinity | Elevators & Escalators in Saudi Arabia",
     "servicesTitle": "Hoist Infinity | Elevator & Escalator Services",
     "projectsTitle": "Hoist Infinity | Our Projects",
+    "productsTitle": "Hoist Infinity | Products & Brands",
     "aboutTitle": "Hoist Infinity | About Us",
     "contactTitle": "Hoist Infinity | Contact Us",
     "quoteTitle": "Hoist Infinity | Request a Quote"
@@ -13,6 +14,7 @@
     "home": "Home",
     "services": "Services",
     "projects": "Projects",
+    "products": "Products",
     "about": "About",
     "contact": "Contact",
     "quote": "Get a Quote",
@@ -54,6 +56,31 @@
     "challenge": "The Challenge",
     "solution": "Our Solution",
     "results": "Results"
+  },
+  "products": {
+    "title": "Products & Brands",
+    "subtitle": "Explore our premium selection of elevators, escalators, and door systems from leading global manufacturers",
+    "allProducts": "All Products",
+    "filterByCategory": "Filter by Category",
+    "filterByOrigin": "Filter by Origin",
+    "specifications": "Specifications",
+    "viewSpecifications": "View Specifications",
+    "hideSpecifications": "Hide Specifications",
+    "origin": "Origin",
+    "category": "Category",
+    "brand": "Brand",
+    "capacity": "Capacity",
+    "categories": {
+      "elevators": "Elevators",
+      "escalators": "Escalators",
+      "doors": "Door Systems"
+    },
+    "origins": {
+      "Italy": "Italy",
+      "China": "China"
+    },
+    "noResults": "No products found. Try adjusting your filters.",
+    "brands": "Premium Brands We Offer"
   },
   "about": {
     "title": "About Us",

@@ -28,6 +28,7 @@ export function Header({ locale, dict }: HeaderProps) {
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/services`, label: dict.nav.services },
     { href: `/${locale}/projects`, label: dict.nav.projects },
+    { href: `/${locale}/products`, label: dict.nav.products },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/contact`, label: dict.nav.contact },
   ]
