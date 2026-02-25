@@ -120,8 +120,7 @@ export function Hero({ locale, dict }: HeroProps) {
           <Button
             asChild
             size="lg"
-            variant="outline"
-            className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold text-base px-8 py-6"
+            className="bg-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/40 font-semibold text-base px-8 py-6 border border-primary-foreground/20"
           >
             <a href="tel:+966110000000">
               <Phone className="w-4 h-4 me-2" />
