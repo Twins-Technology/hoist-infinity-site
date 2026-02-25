@@ -37,7 +37,7 @@ export function Header({ locale, dict }: HeaderProps) {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isScrolled
           ? "bg-card/95 backdrop-blur-md shadow-md border-b border-border"
-          : "bg-transparent"
+          : "bg-white/80 backdrop-blur-md shadow-sm"
       }`}
     >
       <div className="mx-auto max-w-7xl flex items-center justify-between px-4 py-3 lg:px-8">
@@ -62,7 +62,7 @@ export function Header({ locale, dict }: HeaderProps) {
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-2 text-sm font-medium text-foreground/80 hover:text-accent transition-colors rounded-md hover:bg-accent/10"
+              className="px-3 py-2 text-sm font-bold text-foreground hover:text-accent transition-colors rounded-md hover:bg-accent/10"
             >
               {link.label}
             </Link>
@@ -75,7 +75,7 @@ export function Header({ locale, dict }: HeaderProps) {
           <a
             href="tel:+966110000000"
             onClick={() => trackPhoneClick()}
-            className="flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-accent transition-colors"
+            className="flex items-center gap-2 text-sm font-bold text-foreground hover:text-accent transition-colors"
           >
             <Phone className="w-4 h-4" />
             <span dir="ltr">+966 11 000 0000</span>
@@ -105,7 +105,7 @@ export function Header({ locale, dict }: HeaderProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="px-4 py-3 text-sm font-medium text-foreground/80 hover:text-accent hover:bg-accent/10 rounded-md transition-colors"
+                className="px-4 py-3 text-sm font-bold text-foreground hover:text-accent hover:bg-accent/10 rounded-md transition-colors"
               >
                 {link.label}
               </Link>
