@@ -1,5 +1,6 @@
 import { Geist } from "next/font/google"
 import { IBM_Plex_Sans_Arabic } from "next/font/google"
+import { Cairo } from "next/font/google"
 import { notFound } from "next/navigation"
 import { type Locale, locales, getDictionary, getDirection } from "@/lib/i18n"
 import { Header } from "@/components/layout/header"
@@ -15,6 +16,11 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-ibm-arabic",
+})
+
+const cairo = Cairo({
+  subsets: ["arabic"],
+  variable: "--font-cairo",
 })
 
 export async function generateStaticParams() {
@@ -36,18 +42,15 @@ export default async function LocaleLayout({
 
   const dict = await getDictionary(locale as Locale)
   const dir = getDirection(locale as Locale)
-  const fontClass = locale === "ar" ? ibmPlexArabic.variable : geist.variable
 
   return (
-    <html lang={locale} dir={dir}>
-      <body
-        className={`${geist.variable} ${ibmPlexArabic.variable} ${locale === "ar" ? "font-arabic" : "font-sans"} antialiased bg-background text-foreground`}
-      >
+    <>
+      <div className={`${geist.variable} ${cairo.variable} ${ibmPlexArabic.variable} ${locale === "ar" ? "font-arabic" : "font-sans"} antialiased bg-background text-foreground`}>
         <Header locale={locale as Locale} dict={dict} />
         <main>{children}</main>
         <Footer locale={locale as Locale} dict={dict} />
         <FloatingCta locale={locale as Locale} />
-      </body>
-    </html>
+      </div>
+    </>
   )
 }
