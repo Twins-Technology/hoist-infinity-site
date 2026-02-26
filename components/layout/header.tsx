@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { Menu, X, Phone, ChevronDown } from "lucide-react"
@@ -17,6 +18,7 @@ interface HeaderProps {
 export function Header({ locale, dict }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
@@ -54,7 +56,7 @@ export function Header({ locale, dict }: HeaderProps) {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
           {navLinks.map((link) => {
-            const isActive = link.label === dict.nav.projects
+            const isActive = pathname === link.href
             return (
               <Link
                 key={link.href}
