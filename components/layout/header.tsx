@@ -39,16 +39,16 @@ export function Header({ locale, dict }: HeaderProps) {
     <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-gray-200">
       <div className="mx-auto max-w-7xl flex items-center justify-between px-6 py-4 lg:px-8">
         {/* Logo */}
-        <Link href={`/${locale}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity flex-shrink-0">
+        <Link href={`/${locale}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity flex-shrink-0">
           <Image
             src="/images/logo.png"
             alt="Hoist Infinity"
-            width={40}
-            height={40}
-            className="w-10 h-10 object-contain"
+            width={50}
+            height={50}
+            className="w-12 h-12 object-contain"
             priority
           />
-          <span className="text-base font-bold text-black tracking-wide">
+          <span className="text-sm font-bold text-black tracking-wider hidden sm:block">
             {locale === "ar" ? "هويست إنفينيتي" : "HOIST-INFINITY"}
           </span>
         </Link>
