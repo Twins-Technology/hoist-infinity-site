@@ -34,63 +34,54 @@ export function Header({ locale, dict }: HeaderProps) {
   ]
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-white/95 backdrop-blur-lg shadow-lg border-b border-accent/10"
-          : "bg-white/60 backdrop-blur-lg shadow-none"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl flex items-center justify-between px-4 py-4 lg:px-8">
+    <header className="fixed top-0 inset-x-0 z-50 bg-white border-b border-gray-200">
+      <div className="mx-auto max-w-7xl flex items-center justify-between px-6 py-4 lg:px-8">
         {/* Logo */}
-        <Link href={`/${locale}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <Link href={`/${locale}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity flex-shrink-0">
           <Image
             src="/images/logo.png"
             alt="Hoist Infinity"
-            width={44}
-            height={44}
-            className="w-11 h-11 object-contain"
+            width={40}
+            height={40}
+            className="w-10 h-10 object-contain"
             priority
           />
-          <span className="text-lg font-bold text-foreground tracking-wide">
+          <span className="text-base font-bold text-black tracking-wide">
             {locale === "ar" ? "هويست إنفينيتي" : "HOIST-INFINITY"}
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-2" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="px-4 py-2 text-sm font-bold text-foreground hover:text-accent transition-all duration-200 rounded-lg hover:bg-accent/5 relative group"
-            >
-              {link.label}
-              <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-accent rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-            </Link>
-          ))}
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+          {navLinks.map((link) => {
+            const isActive = link.label === dict.nav.projects
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`text-sm font-semibold transition-colors relative pb-2 ${
+                  isActive
+                    ? "text-accent"
+                    : "text-black hover:text-gray-600"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-1 bg-accent rounded-full"></span>
+                )}
+              </Link>
+            )
+          })}
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-6">
           <LanguageSwitcher locale={locale} label={dict.nav.switchLang} />
-          <div className="w-px h-6 bg-accent/20" />
-          <a
-            href="tel:+966110000000"
-            onClick={() => trackPhoneClick()}
-            className="flex items-center gap-2 text-sm font-bold text-foreground hover:text-accent transition-colors group"
-          >
-            <Phone className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
-            <span dir="ltr">+966 11 000 0000</span>
-          </a>
-          <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-md hover:shadow-lg transition-all duration-200">
-            <Link href={`/${locale}/quote`}>{dict.nav.quote}</Link>
-          </Button>
         </div>
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden p-2 text-foreground hover:bg-accent/5 rounded-lg transition-colors"
+          className="lg:hidden p-2 text-black hover:text-gray-600 transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
@@ -101,38 +92,20 @@ export function Header({ locale, dict }: HeaderProps) {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white/95 backdrop-blur-lg border-t border-accent/10 shadow-xl animate-in slide-in-from-top-2">
-          <nav className="flex flex-col px-4 py-4 gap-2" aria-label="Mobile navigation">
+        <div className="lg:hidden bg-white border-t border-gray-200">
+          <nav className="flex flex-col px-6 py-4 gap-4" aria-label="Mobile navigation">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="px-4 py-3 text-sm font-bold text-foreground hover:text-accent hover:bg-accent/5 rounded-lg transition-all duration-200"
+                className="text-sm font-semibold text-black hover:text-accent transition-colors"
               >
                 {link.label}
               </Link>
             ))}
-            <div className="my-3 h-px bg-accent/10" />
-            <div className="flex items-center justify-between px-4 py-3">
-              <LanguageSwitcher locale={locale} label={dict.nav.switchLang} />
-              <a
-                href="tel:+966110000000"
-                onClick={() => trackPhoneClick()}
-                className="flex items-center gap-2 text-sm font-bold text-foreground hover:text-accent transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                <span dir="ltr">+966 11 000 0000</span>
-              </a>
-            </div>
-            <Button
-              asChild
-              className="mx-4 mt-2 bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-md"
-            >
-              <Link href={`/${locale}/quote`} onClick={() => setMobileOpen(false)}>
-                {dict.nav.quote}
-              </Link>
-            </Button>
+            <div className="my-2 h-px bg-gray-200" />
+            <LanguageSwitcher locale={locale} label={dict.nav.switchLang} />
           </nav>
         </div>
       )}
