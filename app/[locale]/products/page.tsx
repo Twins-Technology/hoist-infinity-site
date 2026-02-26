@@ -1,29 +1,34 @@
-'use client'
-
-import { useState, useMemo } from "react"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
-import { ProductCard } from "@/components/products/product-card"
-import { products } from "@/lib/data/products"
+import { ProductsContent } from "@/components/sections/products-content"
 import type { Locale } from "@/lib/i18n"
-import type { ProductCategory } from "@/lib/data/products"
 import { getDictionary } from "@/lib/i18n"
-import { Building2, Shield, Zap, Grid3x3, List } from "lucide-react"
 
 interface PageProps {
-  params: {
+  params: Promise<{
     locale: Locale
+  }>
+}
+
+export async function generateMetadata({ params }: PageProps) {
+  const { locale } = await params
+  const dict = await getDictionary(locale)
+  
+  return {
+    title: dict.meta.productsTitle,
+    description: dict.products.subtitle,
   }
 }
 
 export default async function ProductsPage({ params }: PageProps) {
-  const dict = await getDictionary(params.locale)
+  const { locale } = await params
+  const dict = await getDictionary(locale)
   
   return (
     <>
-      <Header locale={params.locale} dict={dict} />
-      <ProductsContent locale={params.locale} dict={dict} />
-      <Footer locale={params.locale} dict={dict} />
+      <Header locale={locale} dict={dict} />
+      <ProductsContent locale={locale} dict={dict} />
+      <Footer locale={locale} dict={dict} />
     </>
   )
 }
