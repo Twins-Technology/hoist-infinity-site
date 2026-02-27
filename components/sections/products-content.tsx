@@ -3,13 +3,13 @@
 import { useState } from "react"
 import Image from "next/image"
 import { ChevronRight, ChevronLeft, Building2, Shield, Zap, Cog, Layers, DoorOpen, Cpu, Camera, KeyRound, ScanLine, BellRing, Network, Volume2, MonitorCog, PhoneCall, ChevronDown } from "lucide-react"
-import { mainCategories } from "@/lib/data/products"
 import type { MainCategory, SubCategory, Product } from "@/lib/data/products"
 import type { Locale } from "@/lib/i18n"
 
 interface ProductsContentProps {
   locale: Locale
   dict: Record<string, any>
+  categories: MainCategory[]
 }
 
 const mainCategoryIcons: Record<string, React.ElementType> = {
@@ -106,7 +106,7 @@ function ProductsPanel({ subCategory, isArabic }: { subCategory: SubCategory; is
 }
 
 // ── Main Component ─────────────────────────────────────────────────────────────
-export function ProductsContent({ locale, dict }: ProductsContentProps) {
+export function ProductsContent({ locale, dict, categories }: ProductsContentProps) {
   const isArabic = locale === "ar"
   const BackIcon = isArabic ? ChevronRight : ChevronLeft
 
@@ -114,7 +114,7 @@ export function ProductsContent({ locale, dict }: ProductsContentProps) {
   const [activeMain, setActiveMain] = useState<string | null>(null)
   const [activeSub, setActiveSub] = useState<string | null>(null)
 
-  const selectedMain = mainCategories.find(c => c.id === activeMain) ?? null
+  const selectedMain = categories.find(c => c.id === activeMain) ?? null
   const selectedSub = selectedMain?.subCategories.find(s => s.id === activeSub) ?? null
 
   function selectMain(id: string) {
@@ -190,7 +190,7 @@ export function ProductsContent({ locale, dict }: ProductsContentProps) {
                 {isArabic ? "اختر القسم الرئيسي" : "Select a Category"}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {mainCategories.map((cat) => {
+                {categories.map((cat) => {
                   const Icon = mainCategoryIcons[cat.iconName] ?? Building2
                   const totalProducts = cat.subCategories.reduce((sum, s) => sum + s.products.length, 0)
                   return (
