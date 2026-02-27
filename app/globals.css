@@ -76,7 +76,7 @@
 
 @theme inline {
   --font-sans: var(--font-geist), 'Geist', 'Geist Fallback';
-  --font-arabic: var(--font-ibm-arabic), 'IBM Plex Sans Arabic', sans-serif;
+  --font-arabic: var(--font-cairo), 'Cairo', 'Cairo Fallback', sans-serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);

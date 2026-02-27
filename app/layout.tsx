@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next"
+import { Cairo, Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
+
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+const cairo = Cairo({ subsets: ["arabic"], variable: "--font-cairo" })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hoist-t.com"),
@@ -33,5 +38,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  return children
+  return (
+    <html className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable}`}>
+      <body>
+        {children}
+      </body>
+    </html>
+  )
 }
