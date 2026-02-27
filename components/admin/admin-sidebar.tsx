@@ -76,7 +76,7 @@ export function AdminSidebar() {
       {/* Footer */}
       <div className="px-3 pb-4">
         <Link
-          href="/en"
+          href="/"
           target="_blank"
           className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
         >

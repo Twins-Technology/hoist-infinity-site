@@ -23,12 +23,14 @@ export function middleware(request: NextRequest) {
 
   if (pathnameHasLocale) return NextResponse.next()
 
-  // Skip static files and API routes
+  // Skip admin, static files and API routes
   if (
+    pathname.startsWith("/admin") ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/images") ||
-    pathname.includes(".") 
+    pathname.startsWith("/data") ||
+    pathname.includes(".")
   ) {
     return NextResponse.next()
   }
