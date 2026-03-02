@@ -7,15 +7,13 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import type { Locale } from "@/lib/i18n"
-import type { HeaderConfig } from "@/lib/data/site-config-store"
 
 interface HeaderProps {
   locale: Locale
   dict: Record<string, any>
-  config?: HeaderConfig
 }
 
-export function Header({ locale, dict, config }: HeaderProps) {
+export function Header({ locale, dict }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const pathname = usePathname()
@@ -26,20 +24,14 @@ export function Header({ locale, dict, config }: HeaderProps) {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Use CMS config or fallback to dict
-  const brandName = locale === "ar" ? config?.brandNameAr : config?.brandNameEn
-  const navLinks = locale === "ar" ? config?.navLinksAr : config?.navLinksEn
-  
-  const defaultNavLinks = [
-    { href: `/${locale}`, label: dict.nav.home, labelEn: "Home", labelAr: "الرئيسية" },
-    { href: `/${locale}/services`, label: dict.nav.services, labelEn: "Services", labelAr: "الخدمات" },
-    { href: `/${locale}/projects`, label: dict.nav.projects, labelEn: "Projects", labelAr: "المشاريع" },
-    { href: `/${locale}/products`, label: dict.nav.products, labelEn: "Products", labelAr: "المنتجات" },
-    { href: `/${locale}/about`, label: dict.nav.about, labelEn: "About", labelAr: "عن الشركة" },
-    { href: `/${locale}/contact`, label: dict.nav.contact, labelEn: "Contact", labelAr: "اتصل بنا" },
+  const navLinks = [
+    { href: `/${locale}`, label: dict.nav.home },
+    { href: `/${locale}/services`, label: dict.nav.services },
+    { href: `/${locale}/projects`, label: dict.nav.projects },
+    { href: `/${locale}/products`, label: dict.nav.products },
+    { href: `/${locale}/about`, label: dict.nav.about },
+    { href: `/${locale}/contact`, label: dict.nav.contact },
   ]
-
-  const displayNavLinks = navLinks || defaultNavLinks
 
   return (
     <header 
@@ -59,7 +51,7 @@ export function Header({ locale, dict, config }: HeaderProps) {
             <div className="relative">
               <Image
                 src="/images/logo.png"
-                alt={config?.logoAlt || "Hoist Infinity"}
+                alt="Hoist Infinity"
                 width={48}
                 height={48}
                 className="w-12 h-12 object-contain"
@@ -68,7 +60,7 @@ export function Header({ locale, dict, config }: HeaderProps) {
             </div>
             <div className="hidden sm:flex flex-col">
               <span className="text-lg font-bold text-gray-900 tracking-tight">
-                {brandName || (locale === "ar" ? "هويست إنفينيتي" : "HOIST")}
+                {locale === "ar" ? "هويست إنفينيتي" : "HOIST"}
               </span>
               <span className="text-xs font-semibold text-accent tracking-wider">
                 {locale === "ar" ? "إنفينيتي" : "INFINITY"}
@@ -78,22 +70,19 @@ export function Header({ locale, dict, config }: HeaderProps) {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
-            {displayNavLinks.map((link: any) => {
-              const href = link.href?.startsWith("/") ? `/${locale}${link.href}` : `/${locale}${link.href || ""}`
-              const isActive = pathname === href
-              const label = link.label || (locale === "ar" ? link.labelAr : link.labelEn)
-              
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href
               return (
                 <Link
                   key={link.href}
-                  href={href}
+                  href={link.href}
                   className={`px-4 py-2 text-sm font-semibold transition-all duration-200 relative rounded-lg ${
                     isActive
                       ? "text-accent bg-accent/5"
                       : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
                   }`}
                 >
-                  {label}
+                  {link.label}
                   {isActive && (
                     <span className="absolute bottom-1 left-4 right-4 h-1 bg-accent rounded-full"></span>
                   )}
@@ -126,15 +115,12 @@ export function Header({ locale, dict, config }: HeaderProps) {
         {mobileOpen && (
           <div className="lg:hidden mt-4 pb-4 border-t border-gray-100 pt-4 animate-in fade-in slide-in-from-top-2">
             <nav className="flex flex-col gap-2 mb-4">
-              {displayNavLinks.map((link: any) => {
-                const href = link.href?.startsWith("/") ? `/${locale}${link.href}` : `/${locale}${link.href || ""}`
-                const isActive = pathname === href
-                const label = link.label || (locale === "ar" ? link.labelAr : link.labelEn)
-                
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href
                 return (
                   <Link
                     key={link.href}
-                    href={href}
+                    href={link.href}
                     onClick={() => setMobileOpen(false)}
                     className={`px-4 py-3 text-sm font-semibold rounded-lg transition-colors ${
                       isActive
@@ -142,7 +128,7 @@ export function Header({ locale, dict, config }: HeaderProps) {
                         : "text-gray-700 hover:bg-gray-50"
                     }`}
                   >
-                    {label}
+                    {link.label}
                   </Link>
                 )
               })}
