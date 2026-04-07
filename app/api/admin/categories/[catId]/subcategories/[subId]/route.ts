@@ -2,11 +2,15 @@
 // DELETE /api/admin/categories/[catId]/subcategories/[subId]
 
 import { NextRequest, NextResponse } from "next/server"
+import { requireAdminAuth } from "@/lib/admin-auth"
 import { readCategories, writeCategories } from "@/lib/data/products-store"
 
 type Params = { params: Promise<{ catId: string; subId: string }> }
 
 export async function PUT(req: NextRequest, { params }: Params) {
+  const authResponse = await requireAdminAuth(req)
+  if (authResponse) return authResponse
+
   const { catId, subId } = await params
   try {
     const body = await req.json()
@@ -23,7 +27,10 @@ export async function PUT(req: NextRequest, { params }: Params) {
   }
 }
 
-export async function DELETE(_req: NextRequest, { params }: Params) {
+export async function DELETE(req: NextRequest, { params }: Params) {
+  const authResponse = await requireAdminAuth(req)
+  if (authResponse) return authResponse
+
   const { catId, subId } = await params
   const categories = readCategories()
   const cat = categories.find((c) => c.id === catId)

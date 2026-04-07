@@ -201,10 +201,27 @@ export function ProductsContent({ locale, dict, categories }: ProductsContentPro
                     >
                       {/* Top stripe */}
                       <div className={`h-2 w-full bg-gradient-to-r ${cat.color}`} />
-                      <div className="p-8">
-                        <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-200`}>
-                          <Icon className="w-7 h-7 text-white" />
+                      {cat.image ? (
+                        <div className="relative h-52 overflow-hidden bg-gray-50">
+                          <Image
+                            src={cat.image}
+                            alt={isArabic ? cat.nameAr : cat.nameEn}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/15 to-transparent" />
+                          <div className="absolute bottom-4 start-4 inline-flex items-center rounded-full bg-white/92 px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm">
+                            {cat.subCategories.length} {isArabic ? "أقسام فرعية" : "sub-categories"}
+                          </div>
                         </div>
+                      ) : (
+                        <div className="px-8 pt-8">
+                          <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-200`}>
+                            <Icon className="w-7 h-7 text-white" />
+                          </div>
+                        </div>
+                      )}
+                      <div className="p-8 pt-6">
                         <h3 className="text-xl font-bold text-gray-900 mb-2">
                           {isArabic ? cat.nameAr : cat.nameEn}
                         </h3>
@@ -249,21 +266,37 @@ export function ProductsContent({ locale, dict, categories }: ProductsContentPro
                     <button
                       key={sub.id}
                       onClick={() => setActiveSub(sub.id)}
-                      className="group text-start bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/30 transition-all duration-200 p-6"
+                      className="group text-start bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-accent/30 transition-all duration-200 overflow-hidden"
                     >
-                      <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${selectedMain.color} flex items-center justify-center mb-5 shadow group-hover:scale-110 transition-transform duration-200`}>
-                        <Icon className="w-6 h-6 text-white" />
+                      {sub.image ? (
+                        <div className="relative h-36 overflow-hidden bg-gray-50">
+                          <Image
+                            src={sub.image}
+                            alt={isArabic ? sub.nameAr : sub.nameEn}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-primary/75 via-primary/20 to-transparent" />
+                        </div>
+                      ) : (
+                        <div className="p-6 pb-0">
+                          <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${selectedMain.color} flex items-center justify-center shadow group-hover:scale-110 transition-transform duration-200`}>
+                            <Icon className="w-6 h-6 text-white" />
+                          </div>
+                        </div>
+                      )}
+                      <div className="p-6">
+                        <h4 className="text-base font-bold text-gray-900 mb-1 leading-snug">
+                          {isArabic ? sub.nameAr : sub.nameEn}
+                        </h4>
+                        <p className="text-sm text-gray-400 mb-4">
+                          {sub.products.length} {isArabic ? "منتج" : "products"}
+                        </p>
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:gap-2 transition-all">
+                          {isArabic ? "عرض المنتجات" : "View products"}
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </span>
                       </div>
-                      <h4 className="text-base font-bold text-gray-900 mb-1 leading-snug">
-                        {isArabic ? sub.nameAr : sub.nameEn}
-                      </h4>
-                      <p className="text-sm text-gray-400 mb-4">
-                        {sub.products.length} {isArabic ? "منتج" : "products"}
-                      </p>
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:gap-2 transition-all">
-                        {isArabic ? "عرض المنتجات" : "View products"}
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </span>
                     </button>
                   )
                 })}

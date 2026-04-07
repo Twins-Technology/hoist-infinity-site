@@ -1,12 +1,15 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, MapPin, Calendar, Briefcase } from "lucide-react"
+import { ArrowLeft, ArrowRight, MapPin, Calendar } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { type Locale, getDictionary } from "@/lib/i18n"
-import { projects } from "@/lib/data/projects"
 import { cities } from "@/lib/data/cities"
-import { services, getServiceTitle } from "@/lib/data/services"
+import { readServices, getServiceTitle } from "@/lib/data/services-store"
+import { readProjects } from "@/lib/data/projects-store"
 import { CtaBanner } from "@/components/sections/cta-banner"
+
+export const dynamic = "force-dynamic"
 
 export async function generateMetadata({
   params,
@@ -20,8 +23,8 @@ export async function generateMetadata({
     title: dict.meta.projectsTitle,
     description:
       locale === "ar"
-        ? "اكتشف مشاريع هويست المنجزة في الرياض وجدة والدمام - رافعات، رفع ثقيل، نقل، تركيب"
-        : "Discover Hoist completed projects in Riyadh, Jeddah, and Dammam - cranes, heavy lifting, transport, installation",
+        ? "اكتشف مشاريع هويست إنفينيتي في المصاعد والسلالم المتحركة وأنظمة الأمان في الرياض وجدة والدمام والقصيم"
+        : "Discover Hoist Infinity elevator, escalator, and security system projects in Riyadh, Jeddah, Dammam, and Qassim",
     alternates: {
       canonical: `https://hoist-t.com/${locale}/projects`,
       languages: {
@@ -40,6 +43,8 @@ export default async function ProjectsPage({
   const { locale } = await params
   const dict = await getDictionary(locale as Locale)
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight
+  const projects = readProjects()
+  const services = readServices()
 
   return (
     <>
@@ -77,8 +82,16 @@ export default async function ProjectsPage({
                 <Link key={project.slug} href={`/${locale}/projects/${project.slug}`}>
                   <Card className="group h-full border-border hover:border-accent/50 hover:shadow-lg transition-all duration-300 overflow-hidden">
                     <div className="h-48 bg-muted relative overflow-hidden">
-                      <div className="absolute inset-0 bg-primary/10 group-hover:bg-primary/20 transition-colors flex items-center justify-center">
-                        <Briefcase className="w-12 h-12 text-primary/30" />
+                      <Image
+                        src={project.image}
+                        alt={title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary/65 via-primary/20 to-transparent" />
+                      <div className="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-foreground shadow-sm">
+                        <MapPin className="w-3 h-3 text-accent" />
+                        {cityName}
                       </div>
                     </div>
                     <CardContent className="p-6 flex flex-col">
@@ -89,10 +102,6 @@ export default async function ProjectsPage({
                         {summary}
                       </p>
                       <div className="flex flex-wrap gap-3 text-xs text-muted-foreground mb-4">
-                        <span className="flex items-center gap-1">
-                          <MapPin className="w-3 h-3" />
-                          {cityName}
-                        </span>
                         <span className="flex items-center gap-1">
                           <Calendar className="w-3 h-3" />
                           {locale === "ar" ? project.durationAr : project.durationEn}

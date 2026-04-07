@@ -20,8 +20,8 @@ export function getOrganizationSchema(locale: string) {
     logo: "https://hoist-t.com/images/logo.png",
     description:
       locale === "ar"
-        ? "شركة هويست إنفينيتي لتأجير الرافعات وخدمات الرفع الثقيل في المملكة العربية السعودية"
-        : "Hoist Infinity - Crane Rental & Heavy Lifting Services in Saudi Arabia",
+        ? "شركة هويست إنفينيتي للمصاعد والسلالم المتحركة وأنظمة التيار المنخفض والأمان في المملكة العربية السعودية"
+        : "Hoist Infinity - Elevator, escalator, low-current, and security system solutions in Saudi Arabia",
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+966-11-000-0000",

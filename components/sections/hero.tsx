@@ -1,31 +1,43 @@
 'use client'
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Phone, ArrowLeft, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { Locale } from "@/lib/i18n"
+import type { ResolvedHomepageSettings } from "@/lib/data/homepage-settings-schema"
 
 interface HeroProps {
   locale: Locale
   dict: Record<string, any>
+  content?: ResolvedHomepageSettings["hero"]
 }
 
 interface Slide {
-  image: string
+  type: "image" | "video"
+  src: string
   title: string
   subtitle: string
 }
 
-export function Hero({ locale, dict }: HeroProps) {
+export function Hero({ locale, dict, content }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight
 
-  const slides: Slide[] = [
+  const slides: Slide[] = content?.slides ?? [
     {
-      image: "/images/hero-elevator.jpg",
-      title: locale === "ar" 
+      type: "video",
+      src: "/videos/hero-hoist.mp4",
+      title: dict.hero.title,
+      subtitle: dict.hero.subtitle,
+    },
+    {
+      type: "image",
+      src: "/images/hero-elevator.jpg",
+      title: locale === "ar"
         ? "توريد وتركيب المصاعد الحديثة"
         : "Modern Elevator Solutions",
       subtitle: locale === "ar"
@@ -33,7 +45,8 @@ export function Hero({ locale, dict }: HeroProps) {
         : "High-performance elevators for all residential and commercial buildings",
     },
     {
-      image: "/images/hero-escalator.jpg",
+      type: "image",
+      src: "/images/hero-escalator.jpg",
       title: locale === "ar"
         ? "السلالم المتحركة الذكية"
         : "Smart Escalator Systems",
@@ -42,7 +55,8 @@ export function Hero({ locale, dict }: HeroProps) {
         : "Energy-efficient escalators for malls, hotels, and transit stations",
     },
     {
-      image: "/images/hero-security.jpg",
+      type: "image",
+      src: "/images/hero-security.jpg",
       title: locale === "ar"
         ? "أنظمة الأمان المتكاملة"
         : "Integrated Security Systems",
@@ -52,13 +66,6 @@ export function Hero({ locale, dict }: HeroProps) {
     },
   ]
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 5000) // Change slide every 5 seconds
-    return () => clearInterval(interval)
-  }, [slides.length])
-
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length)
   }
@@ -67,8 +74,70 @@ export function Hero({ locale, dict }: HeroProps) {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
   }
 
+  useEffect(() => {
+    if (slides[currentSlide].type === "video") {
+      return
+    }
+
+    const timeout = window.setTimeout(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length)
+    }, 5000)
+
+    return () => window.clearTimeout(timeout)
+  }, [currentSlide, slides])
+
+  useEffect(() => {
+    videoRefs.current.forEach((video, index) => {
+      if (!video) return
+
+      if (index === currentSlide && slides[index].type === "video") {
+        video.currentTime = 0
+        const playPromise = video.play()
+        if (playPromise) {
+          playPromise.catch(() => {})
+        }
+        return
+      }
+
+      video.pause()
+      video.currentTime = 0
+    })
+  }, [currentSlide, slides])
+
+  useEffect(() => {
+    let frame = 0
+
+    const updateScrollProgress = () => {
+      if (frame) return
+
+      frame = window.requestAnimationFrame(() => {
+        const viewportHeight = Math.max(window.innerHeight, 1)
+        const nextProgress = Math.min(window.scrollY / viewportHeight, 1)
+        setScrollProgress(nextProgress)
+        frame = 0
+      })
+    }
+
+    updateScrollProgress()
+    window.addEventListener("scroll", updateScrollProgress, { passive: true })
+    window.addEventListener("resize", updateScrollProgress)
+
+    return () => {
+      window.removeEventListener("scroll", updateScrollProgress)
+      window.removeEventListener("resize", updateScrollProgress)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  const mediaOpacity = Math.max(0.45, 1 - scrollProgress * 0.45)
+  const mediaScale = 1 + scrollProgress * 0.06
+  const mediaTranslate = scrollProgress * 28
+  const contentOpacity = Math.max(0, 1 - scrollProgress * 1.35)
+  const contentTranslate = scrollProgress * 90
+  const controlsOpacity = Math.max(0, 1 - scrollProgress * 1.5)
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+    <section className="relative flex h-[100svh] min-h-[100svh] items-center justify-center overflow-hidden">
       {/* Carousel Container */}
       {slides.map((slide, index) => (
         <div
@@ -76,15 +145,33 @@ export function Hero({ locale, dict }: HeroProps) {
           className={`absolute inset-0 transition-opacity duration-1000 ${
             index === currentSlide ? "opacity-100" : "opacity-0"
           }`}
+          style={{
+            opacity: index === currentSlide ? mediaOpacity : 0,
+            transform: `translateY(${mediaTranslate}px) scale(${mediaScale})`,
+          }}
         >
-          {/* Background Image */}
-          <Image
-            src={slide.image}
-            alt=""
-            fill
-            className="object-cover"
-            priority={index === currentSlide}
-          />
+          {slide.type === "video" ? (
+            <video
+              ref={(element) => {
+                videoRefs.current[index] = element
+              }}
+              className="h-full w-full object-cover"
+              muted
+              playsInline
+              preload={index === currentSlide ? "auto" : "metadata"}
+              onEnded={nextSlide}
+            >
+              <source src={slide.src} type="video/mp4" />
+            </video>
+          ) : (
+            <Image
+              src={slide.src}
+              alt=""
+              fill
+              className="object-cover"
+              priority={index === currentSlide}
+            />
+          )}
           <div className="absolute inset-0 bg-primary/75" />
         </div>
       ))}
@@ -99,7 +186,13 @@ export function Hero({ locale, dict }: HeroProps) {
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 py-32 lg:px-8 text-center">
+      <div
+        className="relative z-10 mx-auto max-w-7xl px-4 py-32 text-center transition-transform duration-150 lg:px-8"
+        style={{
+          opacity: contentOpacity,
+          transform: `translateY(${contentTranslate}px)`,
+        }}
+      >
         <h1 className="text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl xl:text-7xl text-balance leading-tight transition-all duration-500">
           {slides[currentSlide].title}
         </h1>
@@ -113,7 +206,7 @@ export function Hero({ locale, dict }: HeroProps) {
             className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-base px-8 py-6"
           >
             <Link href={`/${locale}/quote`}>
-              {dict.hero.cta1}
+              {content?.ctaPrimary ?? dict.hero.cta1}
               <Arrow className="w-4 h-4 ms-2" />
             </Link>
           </Button>
@@ -122,9 +215,9 @@ export function Hero({ locale, dict }: HeroProps) {
             size="lg"
             className="bg-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/40 font-semibold text-base px-8 py-6 border border-primary-foreground/20"
           >
-            <a href="tel:+966110000000">
+            <a href={`tel:${content?.phoneNumber ?? "+966110000000"}`}>
               <Phone className="w-4 h-4 me-2" />
-              {dict.hero.cta2}
+              {content?.ctaSecondary ?? dict.hero.cta2}
             </a>
           </Button>
         </div>
@@ -135,6 +228,7 @@ export function Hero({ locale, dict }: HeroProps) {
         onClick={prevSlide}
         className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-primary-foreground/20 hover:bg-primary-foreground/30 transition-colors"
         aria-label="Previous slide"
+        style={{ opacity: controlsOpacity }}
       >
         <ArrowLeft className="w-6 h-6 text-primary-foreground" />
       </button>
@@ -143,12 +237,16 @@ export function Hero({ locale, dict }: HeroProps) {
         onClick={nextSlide}
         className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-primary-foreground/20 hover:bg-primary-foreground/30 transition-colors"
         aria-label="Next slide"
+        style={{ opacity: controlsOpacity }}
       >
         <ArrowRight className="w-6 h-6 text-primary-foreground" />
       </button>
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+      <div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2"
+        style={{ opacity: controlsOpacity }}
+      >
         {slides.map((_, index) => (
           <button
             key={index}

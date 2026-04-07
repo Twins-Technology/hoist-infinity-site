@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Phone, Mail, MapPin } from "lucide-react"
 import type { Locale } from "@/lib/i18n"
-import { services } from "@/lib/data/services"
+import { readServices } from "@/lib/data/services-store"
 
 interface FooterProps {
   locale: Locale
@@ -11,10 +11,11 @@ interface FooterProps {
 
 export function Footer({ locale, dict }: FooterProps) {
   const currentYear = new Date().getFullYear()
+  const services = readServices()
 
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-4 lg:px-8 lg:pt-16 lg:pb-3">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-4">
@@ -99,11 +100,11 @@ export function Footer({ locale, dict }: FooterProps) {
             </h3>
             <div className="flex flex-col gap-3">
               <a
-                href="tel:+966110000000"
+                href="tel:+966548764412"
                 className="flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-accent transition-colors"
               >
                 <Phone className="w-4 h-4 shrink-0" />
-                <span dir="ltr">+966 11 000 0000</span>
+                <span dir="ltr">+966 54 876 4412</span>
               </a>
               <a
                 href="mailto:info@hoist-t.com"
@@ -116,8 +117,8 @@ export function Footer({ locale, dict }: FooterProps) {
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>
                   {locale === "ar"
-                    ? "الرياض، جدة، الدمام - المملكة العربية السعودية"
-                    : "Riyadh, Jeddah, Dammam - Saudi Arabia"}
+                    ? "الرياض، جدة، الدمام، القصيم       المملكة العربية السعودية"
+                    : "Riyadh, Jeddah, Dammam, Qassim - Saudi Arabia"}
                 </span>
               </div>
             </div>
@@ -125,18 +126,36 @@ export function Footer({ locale, dict }: FooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-primary-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 pt-3 border-t border-primary-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-1">
           <p className="text-xs text-primary-foreground/50">
             &copy; {currentYear} Hoist Infinity. {dict.footer.rights}.
           </p>
           <div className="flex items-center gap-4">
-            <span className="text-xs text-primary-foreground/50">
+            <Link
+              href={`/${locale}/privacy-policy`}
+              className="text-xs text-primary-foreground/50 transition-colors hover:text-accent"
+            >
               {dict.footer.privacy}
-            </span>
-            <span className="text-xs text-primary-foreground/50">
+            </Link>
+            <Link
+              href={`/${locale}/terms-and-conditions`}
+              className="text-xs text-primary-foreground/50 transition-colors hover:text-accent"
+            >
               {dict.footer.terms}
-            </span>
+            </Link>
           </div>
+        </div>
+
+        <div className="mt-4 border-t border-primary-foreground/10 pt-3 text-center">
+          <a
+            href="https://twins4tech.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-primary-foreground/55 transition-colors hover:text-accent"
+          >
+            {dict.footer.poweredBy}{" "}
+            <span className="font-semibold text-primary-foreground">Twins Technology</span>
+          </a>
         </div>
       </div>
     </footer>

@@ -14,15 +14,16 @@ import {
 } from "@/components/ui/select"
 import { CheckCircle2 } from "lucide-react"
 import type { Locale } from "@/lib/i18n"
-import { services } from "@/lib/data/services"
+import type { Service } from "@/lib/data/services"
 import { cities } from "@/lib/data/cities"
 
 interface QuoteFormProps {
   locale: Locale
   dict: Record<string, any>
+  services: Service[]
 }
 
-export function QuoteForm({ locale, dict }: QuoteFormProps) {
+export function QuoteForm({ locale, dict, services }: QuoteFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})

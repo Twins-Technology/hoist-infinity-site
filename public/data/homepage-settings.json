@@ -1,0 +1,629 @@
+{
+  "sectionOrder": [
+    "hero",
+    "stats",
+    "services",
+    "projects",
+    "clients",
+    "whyChooseUs",
+    "overview",
+    "certificates",
+    "cities",
+    "cta",
+    "faq",
+    "branches"
+  ],
+  "hero": {
+    "ctaPrimary": {
+      "ar": "طلب استشارة",
+      "en": "Request a Quote"
+    },
+    "ctaSecondary": {
+      "ar": "اتصل الآن",
+      "en": "Call Now"
+    },
+    "phoneNumber": "+966563114018",
+    "slides": [
+      {
+        "type": "video",
+        "src": "/videos/hero-hoist.mp4",
+        "title": {
+          "ar": "حلول المصاعد والسلالم المتحركة وأنظمة البناء المتكاملة في السعودية",
+          "en": "Elevators, Escalators & Integrated Building Solutions in Saudi Arabia"
+        },
+        "subtitle": {
+          "ar": "نقدم خدمات احترافية في توريد وتركيب وصيانة المصاعد والسلالم المتحركة، بالإضافة إلى أنظمة التيار المنخفض والأمان في الرياض وجدة والدمام والقصيم",
+          "en": "Professional elevator and escalator supply, installation, maintenance, plus low-current systems and security solutions in Riyadh, Jeddah, Dammam, and Qassim"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/hero-elevator.jpg",
+        "title": {
+          "ar": "توريد وتركيب المصاعد الحديثة",
+          "en": "Modern Elevator Solutions"
+        },
+        "subtitle": {
+          "ar": "مصاعد عالية الأداء لجميع أنواع المباني السكنية والتجارية",
+          "en": "High-performance elevators for all residential and commercial buildings"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/hero-escalator.jpg",
+        "title": {
+          "ar": "السلالم المتحركة الذكية",
+          "en": "Smart Escalator Systems"
+        },
+        "subtitle": {
+          "ar": "سلالم متحركة موفرة للطاقة للمولات والفنادق والمحطات",
+          "en": "Energy-efficient escalators for malls, hotels, and transit stations"
+        }
+      },
+      {
+        "type": "image",
+        "src": "/images/hero-security.jpg",
+        "title": {
+          "ar": "أنظمة الأمان المتكاملة",
+          "en": "Integrated Security Systems"
+        },
+        "subtitle": {
+          "ar": "التحكم بالوصول والمراقبة والإنذار الذكية",
+          "en": "Access control, surveillance, and smart alarm systems"
+        }
+      }
+    ]
+  },
+  "stats": {
+    "items": [
+      {
+        "value": 15,
+        "suffix": "+",
+        "label": {
+          "ar": "سنوات خبرة",
+          "en": "Years of Experience"
+        }
+      },
+      {
+        "value": 500,
+        "suffix": "+",
+        "label": {
+          "ar": "مشروع منجز",
+          "en": "Projects Completed"
+        }
+      },
+      {
+        "value": 200,
+        "suffix": "+",
+        "label": {
+          "ar": "عميل",
+          "en": "Clients Served"
+        }
+      },
+      {
+        "value": 4,
+        "suffix": "",
+        "label": {
+          "ar": "مدن تغطية",
+          "en": "Cities Covered"
+        }
+      }
+    ]
+  },
+  "overview": {
+    "badge": {
+      "ar": "هويست إنفينيتي",
+      "en": "Hoist Infinity"
+    },
+    "title": {
+      "ar": "رواد صناعة المصاعد والتكنولوجيا في المملكة",
+      "en": "Leaders in the Elevator Industry Across the Kingdom"
+    },
+    "description": {
+      "ar": "منذ تأسيسنا، نعمل على تقديم حلول المصاعد والسلالم المتحركة والأنظمة الأمنية وخدمات تقنية المعلومات وأنظمة التيار الخفيف بمعايير عالية من الجودة والاعتمادية والخدمة المستمرة في مختلف مناطق المملكة العربية السعودية.",
+      "en": "Since our founding, we have focused on delivering elevators, escalators, security systems, IT services, and low-current systems with strong quality standards, dependable execution, and ongoing support across Saudi Arabia."
+    },
+    "imageAlt": {
+      "ar": "فريق هويست إنفينيتي",
+      "en": "Hoist Infinity team"
+    },
+    "imageSrc": "/images/hero-elevator.jpg",
+    "imageTagline": {
+      "ar": "حلول تكنولوجيا المستقبل",
+      "en": "Integrated vertical solutions"
+    },
+    "satisfactionValue": "98%",
+    "satisfactionLabel": {
+      "ar": "نسبة رضا العملاء",
+      "en": "Customer satisfaction"
+    },
+    "items": [
+      {
+        "title": {
+          "ar": "رؤيتنا",
+          "en": "Our Vision"
+        },
+        "description": {
+          "ar": "أن نكون الخيار الأول في حلول المصاعد والسلالم المتحركة والأنظمة الأمنية وخدمات تقنية المعلومات وأنظمة التيار الخفيف على مستوى المملكة.",
+          "en": "To be the first choice for elevators, escalators, security systems, IT services, and low-current systems throughout the Kingdom."
+        }
+      },
+      {
+        "title": {
+          "ar": "رسالتنا",
+          "en": "Our Mission"
+        },
+        "description": {
+          "ar": "توفير حلول آمنة وموثوقة تتجاوز توقعات عملائنا في التوريد والتركيب والصيانة.",
+          "en": "To deliver safe and dependable solutions that exceed client expectations in supply, installation, and maintenance."
+        }
+      },
+      {
+        "title": {
+          "ar": "قيمنا",
+          "en": "Our Values"
+        },
+        "description": {
+          "ar": "الجودة، الأمان، الابتكار، والالتزام بخدمة عملائنا في كل مشروع.",
+          "en": "Quality, safety, innovation, and a consistent commitment to serving our clients in every project."
+        }
+      }
+    ]
+  },
+  "whyChooseUs": {
+    "title": {
+      "ar": "لماذا تختار هويست إنفينيتي؟",
+      "en": "Why Choose Hoist Infinity?"
+    },
+    "items": [
+      {
+        "title": {
+          "ar": "فريق متخصص",
+          "en": "Expert Team"
+        },
+        "description": {
+          "ar": "فنيون معتمدون بتدريب دولي في المصاعد والسلالم المتحركة وأنظمة الأمان",
+          "en": "Certified technicians with international training in elevator, escalator, and security systems"
+        }
+      },
+      {
+        "title": {
+          "ar": "معدات عالية الجودة",
+          "en": "Quality Equipment"
+        },
+        "description": {
+          "ar": "أحدث المصاعد والسلالم المتحركة من الشركات المصنعة الرائدة عالمياً",
+          "en": "Latest elevators and escalators from leading international manufacturers"
+        }
+      },
+      {
+        "title": {
+          "ar": "تغطية شاملة",
+          "en": "Comprehensive Coverage"
+        },
+        "description": {
+          "ar": "نخدم جميع المدن الرئيسية مع صيانة ودعم متكامل: الرياض، جدة، الدمام، القصيم",
+          "en": "Serving all major cities: Riyadh, Jeddah, Dammam, and Qassim with maintenance and support"
+        }
+      },
+      {
+        "title": {
+          "ar": "دعم طوارئ",
+          "en": "Emergency Support"
+        },
+        "description": {
+          "ar": "فريق صيانة وإصلاح متاح 24/7 للحالات الطارئة والحرجة",
+          "en": "24/7 maintenance and emergency response team for critical situations"
+        }
+      }
+    ]
+  },
+  "certificates": {
+    "badge": {
+      "ar": "اعتماداتنا",
+      "en": "Our Certifications"
+    },
+    "title": {
+      "ar": "شهادات واعتمادات تعكس التزامنا بالجودة",
+      "en": "Certifications that reinforce our quality commitment"
+    },
+    "description": {
+      "ar": "نستعرض هنا مجموعة من الشهادات والاعتمادات التي تدعم موثوقية أعمال هويست إنفينيتي وتعزز ثقة عملائنا وشركائنا.",
+      "en": "This continuous showcase highlights selected certificates and approvals that strengthen the credibility of Hoist Infinity and support confidence in our work."
+    },
+    "certBadge": {
+      "ar": "Certificate",
+      "en": "Certificate"
+    },
+    "verifiedLabel": {
+      "ar": "موثق",
+      "en": "Verified"
+    },
+    "autoPlayMs": 3200,
+    "cards": [
+      {
+        "src": "/images/certificates/certificate-01.webp",
+        "title": {
+          "ar": "ISO 14001:2015",
+          "en": "ISO 14001:2015"
+        },
+        "subtitle": {
+          "ar": "شهادة نظام الإدارة البيئية لأعمال تركيب وصيانة المصاعد والسلالم المتحركة وصيانة المباني.",
+          "en": "Environmental management system certification covering elevator, escalator, and building maintenance activities."
+        }
+      },
+      {
+        "src": "/images/certificates/certificate-02.webp",
+        "title": {
+          "ar": "شهادة تفويض",
+          "en": "Certificate of Authorization"
+        },
+        "subtitle": {
+          "ar": "اعتماد تفويض من Japan Fuji Machinery & Electric Co., Limited في مجال معدات المصاعد ذات الصلة.",
+          "en": "Authorization document issued by Japan Fuji Machinery & Electric Co., Limited for related elevator equipment activities."
+        }
+      },
+      {
+        "src": "/images/certificates/certificate-03.webp",
+        "title": {
+          "ar": "شهادة تسجيل ISO",
+          "en": "ISO Registration Certificate"
+        },
+        "subtitle": {
+          "ar": "نسخة اعتماد داعمة لنظام الإدارة البيئية ضمن نطاق أعمال الشركة التشغيلية.",
+          "en": "Supporting registration copy reflecting environmental management compliance across operational scope."
+        }
+      },
+      {
+        "src": "/images/certificates/certificate-04.webp",
+        "title": {
+          "ar": "اعتماد إدارة بيئية",
+          "en": "Environmental Management Approval"
+        },
+        "subtitle": {
+          "ar": "توثيق إضافي يبرز استمرارية الالتزام بمتطلبات ISO 14001:2015 في أنشطة التنفيذ والصيانة.",
+          "en": "Additional documented proof of continued adherence to ISO 14001:2015 requirements in execution and maintenance work."
+        }
+      },
+      {
+        "src": "/images/certificates/certificate-05.webp",
+        "title": {
+          "ar": "Certificate of Compliance",
+          "en": "Certificate of Compliance"
+        },
+        "subtitle": {
+          "ar": "شهادة مطابقة وامتثال فني لمنتجات مصاعد محددة وفق معايير الجودة الأوروبية المذكورة بالشهادة.",
+          "en": "Technical conformity certificate for specified elevator product models under the standards stated in the document."
+        }
+      }
+    ]
+  },
+  "clients": {
+    "badge": {
+      "ar": "عملاؤنا",
+      "en": "Our Clients"
+    },
+    "title": {
+      "ar": "شراكات نعتز بها في مختلف القطاعات",
+      "en": "Partnerships We Are Proud Of"
+    },
+    "description": {
+      "ar": "نعمل مع جهات تطوير وتشغيل وضيافة وصحة وبنية تحتية في المملكة، ونبني علاقات طويلة الأمد ترتكز على الجودة وسرعة الاستجابة والثقة التشغيلية.",
+      "en": "We serve development, hospitality, healthcare, infrastructure, and industrial entities across Saudi Arabia through long-term relationships built on quality, responsiveness, and dependable execution."
+    },
+    "autoPlayMs": 2600,
+    "cards": [
+      {
+        "name": {
+          "ar": "سراكو",
+          "en": "SRACO"
+        },
+        "sector": {
+          "ar": "خدمات تشغيل وصيانة",
+          "en": "Operations & Maintenance"
+        },
+        "mark": "SRACO",
+        "logoSrc": "/images/clients/client-01.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "الأمن العام",
+          "en": "Public Security"
+        },
+        "sector": {
+          "ar": "جهة أمنية",
+          "en": "Security Authority"
+        },
+        "mark": "PS",
+        "logoSrc": "/images/clients/client-02.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "دار الإيمان",
+          "en": "Dar Al Eiman"
+        },
+        "sector": {
+          "ar": "ضيافة وفنادق",
+          "en": "Hospitality"
+        },
+        "mark": "DE",
+        "logoSrc": "/images/clients/client-03.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "الرومانسية",
+          "en": "AlRomansiah"
+        },
+        "sector": {
+          "ar": "مطاعم وضيافة",
+          "en": "Food & Hospitality"
+        },
+        "mark": "AR",
+        "logoSrc": "/images/clients/client-04.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "الهلال الأحمر السعودي",
+          "en": "Saudi Red Crescent"
+        },
+        "sector": {
+          "ar": "خدمات إسعافية",
+          "en": "Emergency Services"
+        },
+        "mark": "SRC",
+        "logoSrc": "/images/clients/client-05.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "بصمة",
+          "en": "Bussma"
+        },
+        "sector": {
+          "ar": "شريك أعمال",
+          "en": "Business Partner"
+        },
+        "mark": "BUS",
+        "logoSrc": "/images/clients/client-06.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "مسرح محمد عبده",
+          "en": "mohamed Abdo"
+        },
+        "sector": {
+          "ar": "خدمات الترفيه",
+          "en": "Business Services"
+        },
+        "mark": "M360",
+        "logoSrc": "/images/clients/client-07.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "نادي جدة لليخوت والمارينا",
+          "en": "Jeddah Yacht Club & Marina"
+        },
+        "sector": {
+          "ar": "نادي ومارينا",
+          "en": "Club & Marina"
+        },
+        "mark": "JYC",
+        "logoSrc": "/images/clients/client-08.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "وزارة الإعلام",
+          "en": "Ministry of Media"
+        },
+        "sector": {
+          "ar": "جهة حكومية",
+          "en": "Government Entity"
+        },
+        "mark": "MOM",
+        "logoSrc": "/images/clients/client-09.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "وزارة الدفاع",
+          "en": "Ministry of Defense"
+        },
+        "sector": {
+          "ar": "جهة حكومية",
+          "en": "Government Entity"
+        },
+        "mark": "MOD",
+        "logoSrc": "/images/clients/client-10.webp",
+        "accent": "#b5b835"
+      },
+      {
+        "name": {
+          "ar": "وزارة الصحة",
+          "en": "Ministry of Health"
+        },
+        "sector": {
+          "ar": "جهة حكومية",
+          "en": "Government Entity"
+        },
+        "mark": "MOH",
+        "logoSrc": "/images/clients/client-11.webp",
+        "accent": "#b5b835"
+      }
+    ]
+  },
+  "sections": {
+    "services": {
+      "title": {
+        "ar": "خدماتنا",
+        "en": "Our Services"
+      },
+      "subtitle": {
+        "ar": "حلول متكاملة للمصاعد والسلالم المتحركة وأنظمة البناء",
+        "en": "Complete elevator, escalator, and building systems solutions"
+      },
+      "learnMore": {
+        "ar": "اعرف المزيد",
+        "en": "Learn More"
+      }
+    },
+    "projects": {
+      "title": {
+        "ar": "مشاريعنا",
+        "en": "Our Projects"
+      },
+      "subtitle": {
+        "ar": "اكتشف مشاريعنا المنجزة في مختلف أنحاء المملكة",
+        "en": "Explore our completed projects across Saudi Arabia"
+      },
+      "viewProject": {
+        "ar": "عرض المشروع",
+        "en": "View Project"
+      },
+      "allProjects": {
+        "ar": "جميع المشاريع",
+        "en": "All Projects"
+      }
+    },
+    "cities": {
+      "title": {
+        "ar": "مناطق التغطية",
+        "en": "Coverage Areas"
+      },
+      "subtitle": {
+        "ar": "نقدم خدماتنا في المدن الرئيسية بالمملكة",
+        "en": "Serving the major cities in the Kingdom"
+      },
+      "viewCity": {
+        "ar": "تفاصيل المدينة",
+        "en": "View Details"
+      }
+    },
+    "branches": {
+      "title": {
+        "ar": "فروعنا في المملكة",
+        "en": "Our Branch Network"
+      },
+      "subtitle": {
+        "ar": "استكشف شبكة فروع هويست إنفينيتي، واضغط على أي فرع على الخريطة لعرض معلوماته وتفاصيل التواصل معه.",
+        "en": "Explore Hoist Infinity branches and click any branch on the map to view its contact details and coverage area."
+      },
+      "mapHint": {
+        "ar": "اضغط على أي نقطة مضيئة على الخريطة لعرض بيانات الفرع.",
+        "en": "Click any highlighted point on the map to view branch information."
+      },
+      "mainBadge": {
+        "ar": "المقر الرئيسي",
+        "en": "Headquarters"
+      },
+      "branchBadge": {
+        "ar": "فرع",
+        "en": "Branch"
+      },
+      "regionLabel": {
+        "ar": "منطقة التغطية",
+        "en": "Coverage area"
+      },
+      "hoursLabel": {
+        "ar": "ساعات العمل",
+        "en": "Working hours"
+      },
+      "openMap": {
+        "ar": "فتح في الخرائط",
+        "en": "Open in Maps"
+      }
+    },
+    "cta": {
+      "title": {
+        "ar": "جاهز لتحسين مبنى؟",
+        "en": "Ready to Elevate Your Building?"
+      },
+      "subtitle": {
+        "ar": "تواصل معنا اليوم للحصول على حلول احترافية للمصاعد والسلالم المتحركة وأنظمة الأمان",
+        "en": "Contact us today for expert elevator, escalator, and security system solutions"
+      },
+      "button": {
+        "ar": "طلب استشارة",
+        "en": "Request a Consultation"
+      }
+    },
+    "faq": {
+      "title": {
+        "ar": "الأسئلة الشائعة",
+        "en": "Frequently Asked Questions"
+      },
+      "subtitle": {
+        "ar": "إجابات على أكثر الأسئلة شيوعاً عن خدماتنا",
+        "en": "Answers to the most common questions about our services"
+      },
+      "items": [
+        {
+          "question": {
+            "ar": "ما هي ماركات المصاعد والسلالم المتحركة التي تعملون معها؟",
+            "en": "What elevator and escalator brands do you work with?"
+          },
+          "answer": {
+            "ar": "نتعاون مع شركات مصنعة وموردين معتمدين ضمن كتالوجنا مثل Montanari وSICOR وCOP وHikvision وHoneywell وZKTeco وغيرها بحسب نطاق المشروع ومتطلباته.",
+            "en": "We work with selected international and regional manufacturers featured in our catalog, including Montanari, SICOR, COP, Hikvision, Honeywell, ZKTeco, and other approved suppliers depending on the project scope."
+          }
+        },
+        {
+          "question": {
+            "ar": "هل تغطون جميع مناطق المملكة؟",
+            "en": "Do you cover all regions of Saudi Arabia?"
+          },
+          "answer": {
+            "ar": "نعم، لدينا فروع رئيسية في الرياض وجدة والدمام والقصيم، ونقدم خدمات التركيب والصيانة في جميع أنحاء المملكة العربية السعودية.",
+            "en": "Yes, we have branches in Riyadh, Jeddah, Dammam, and Qassim, and provide installation and maintenance services throughout the Kingdom of Saudi Arabia."
+          }
+        },
+        {
+          "question": {
+            "ar": "كم يستغرق تركيب المصعد؟",
+            "en": "How long does the elevator installation take?"
+          },
+          "answer": {
+            "ar": "يعتمد وقت التركيب على بنية المبنى وتعقيد المصعد. عادة يستغرق التركيب القياسي 2-4 أشهر. نقدم جداول زمنية مفصلة خلال مرحلة التخطيط.",
+            "en": "Installation time depends on the building structure and elevator complexity. Typically, a standard installation takes 2-4 months. We provide detailed timelines during the planning phase."
+          }
+        },
+        {
+          "question": {
+            "ar": "هل توفرون عقود صيانة شاملة؟",
+            "en": "Do you provide maintenance contracts?"
+          },
+          "answer": {
+            "ar": "نعم، نقدم عقود صيانة شاملة تتضمن زيارات صيانة دورية ودعم طوارئ 24/7 وقطع غيار أصلية مضمونة في الحزمة.",
+            "en": "Yes, we offer comprehensive maintenance contracts with scheduled service visits, emergency support 24/7, and genuine spare parts included in the package."
+          }
+        },
+        {
+          "question": {
+            "ar": "هل يمكنكم ترقية المصاعد والسلالم القديمة؟",
+            "en": "Can you modernize old elevators and escalators?"
+          },
+          "answer": {
+            "ar": "نعم، نتخصص في خدمات الترقية والتحديث لتحسين الأداء والكفاءة والسلامة مع الحفاظ على السلامة الهيكلية.",
+            "en": "Yes, we specialize in modernization services to upgrade old equipment. We can improve performance, efficiency, and safety while maintaining structural integrity."
+          }
+        },
+        {
+          "question": {
+            "ar": "ما هي أنظمة التيار المنخفض والأمان التي تركبونها؟",
+            "en": "What security and low-current systems do you install?"
+          },
+          "answer": {
+            "ar": "نركب أنظمة التحكم بالوصول وكاميرات المراقبة وأنظمة الإنذار والأقفال الذكية والشبكات البنية تحت التحتية مخصصة حسب احتياجات المنشأة.",
+            "en": "We install access control systems, surveillance cameras, alarm systems, smart locks, and building network infrastructure tailored to your facility requirements."
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,16 +1,27 @@
 import type { MetadataRoute } from "next"
 import { locales } from "@/lib/i18n"
-import { services } from "@/lib/data/services"
-import { projects } from "@/lib/data/projects"
 import { cities } from "@/lib/data/cities"
+import { readServices } from "@/lib/data/services-store"
+import { readProjects } from "@/lib/data/projects-store"
 
 const BASE_URL = "https://hoist-t.com"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = []
+  const services = readServices()
+  const projects = readProjects()
 
   // Static pages
-  const staticPages = ["", "/services", "/projects", "/about", "/contact", "/quote"]
+  const staticPages = [
+    "",
+    "/services",
+    "/projects",
+    "/about",
+    "/contact",
+    "/quote",
+    "/privacy-policy",
+    "/terms-and-conditions",
+  ]
 
   for (const locale of locales) {
     for (const page of staticPages) {

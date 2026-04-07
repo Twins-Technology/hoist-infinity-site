@@ -1,0 +1,323 @@
+import fs from "fs"
+import path from "path"
+import {
+  defaultHomepageSettings,
+  defaultHomepageSectionOrder,
+  type HomepageClient,
+  type HomepageSettings,
+  type HomepageCertificate,
+  type HomepageInfoItem,
+  type HomepageSectionId,
+  type HomepageSlide,
+  type HomepageStat,
+  type LocalizedText,
+} from "./homepage-settings-schema"
+
+const DATA_FILE = path.join(process.cwd(), "public", "data", "homepage-settings.json")
+
+function ensureDataFile() {
+  const dir = path.dirname(DATA_FILE)
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
+  if (!fs.existsSync(DATA_FILE)) {
+    fs.writeFileSync(DATA_FILE, JSON.stringify(defaultHomepageSettings, null, 2), "utf-8")
+  }
+}
+
+function mergeLocalized(input: Partial<LocalizedText> | undefined, fallback: LocalizedText): LocalizedText {
+  return {
+    ar: input?.ar ?? fallback.ar,
+    en: input?.en ?? fallback.en,
+  }
+}
+
+function mergeInfoItem(input: Partial<HomepageInfoItem> | undefined, fallback: HomepageInfoItem): HomepageInfoItem {
+  return {
+    title: mergeLocalized(input?.title, fallback.title),
+    description: mergeLocalized(input?.description, fallback.description),
+  }
+}
+
+function mergeSlide(input: Partial<HomepageSlide> | undefined, fallback: HomepageSlide): HomepageSlide {
+  return {
+    type: input?.type === "video" ? "video" : input?.type === "image" ? "image" : fallback.type,
+    src: input?.src ?? fallback.src,
+    title: mergeLocalized(input?.title, fallback.title),
+    subtitle: mergeLocalized(input?.subtitle, fallback.subtitle),
+  }
+}
+
+function getHeroSlideFallback(index: number): HomepageSlide {
+  return (
+    defaultHomepageSettings.hero.slides[index] ?? {
+      type: "image",
+      src: "/images/hero-elevator.jpg",
+      title: {
+        ar: `سلايد رئيسي ${index + 1}`,
+        en: `Hero Slide ${index + 1}`,
+      },
+      subtitle: {
+        ar: "أضف وصفاً مخصصاً لهذا السلايد.",
+        en: "Add a custom subtitle for this slide.",
+      },
+    }
+  )
+}
+
+function normalizeHeroSlides(input: HomepageSlide[] | undefined): HomepageSlide[] {
+  if (!Array.isArray(input) || input.length === 0) {
+    return defaultHomepageSettings.hero.slides.map((slide, index) =>
+      mergeSlide(slide, getHeroSlideFallback(index)),
+    )
+  }
+
+  return input.map((slide, index) => mergeSlide(slide, getHeroSlideFallback(index)))
+}
+
+function mergeStat(input: Partial<HomepageStat> | undefined, fallback: HomepageStat): HomepageStat {
+  return {
+    value: typeof input?.value === "number" ? input.value : fallback.value,
+    suffix: input?.suffix ?? fallback.suffix,
+    label: mergeLocalized(input?.label, fallback.label),
+  }
+}
+
+function mergeCertificate(
+  input: Partial<HomepageCertificate> | undefined,
+  fallback: HomepageCertificate,
+): HomepageCertificate {
+  return {
+    src: input?.src ?? fallback.src,
+    title: mergeLocalized(input?.title, fallback.title),
+    subtitle: mergeLocalized(input?.subtitle, fallback.subtitle),
+  }
+}
+
+function mergeClient(input: Partial<HomepageClient> | undefined, fallback: HomepageClient): HomepageClient {
+  return {
+    name: mergeLocalized(input?.name, fallback.name),
+    sector: mergeLocalized(input?.sector, fallback.sector),
+    mark: input?.mark ?? fallback.mark,
+    logoSrc: input?.logoSrc ?? fallback.logoSrc,
+    accent: input?.accent ?? fallback.accent,
+  }
+}
+
+function getClientFallback(index: number): HomepageClient {
+  return (
+    defaultHomepageSettings.clients.cards[index] ?? {
+      name: {
+        ar: `عميل ${index + 1}`,
+        en: `Client ${index + 1}`,
+      },
+      sector: {
+        ar: "قطاع العميل",
+        en: "Client sector",
+      },
+      mark: `C${index + 1}`,
+      logoSrc: "",
+      accent: "#b5b835",
+    }
+  )
+}
+
+function normalizeClientCards(input: HomepageClient[] | undefined): HomepageClient[] {
+  if (!Array.isArray(input) || input.length === 0) {
+    return defaultHomepageSettings.clients.cards.map((card, index) =>
+      mergeClient(card, getClientFallback(index)),
+    )
+  }
+
+  return input.map((card, index) => mergeClient(card, getClientFallback(index)))
+}
+
+function isHomepageSectionId(value: string): value is HomepageSectionId {
+  return (defaultHomepageSectionOrder as string[]).includes(value)
+}
+
+function normalizeHomepageSectionOrder(input: HomepageSectionId[] | undefined): HomepageSectionId[] {
+  const requested = Array.isArray(input) ? input.filter(isHomepageSectionId) : []
+  const unique: HomepageSectionId[] = []
+
+  for (const section of requested) {
+    if (!unique.includes(section)) unique.push(section)
+  }
+
+  for (const section of defaultHomepageSectionOrder) {
+    if (!unique.includes(section)) unique.push(section)
+  }
+
+  return unique
+}
+
+function normalizeHomepageSettings(input: Partial<HomepageSettings> | undefined): HomepageSettings {
+  const next = input ?? {}
+
+  return {
+    sectionOrder: normalizeHomepageSectionOrder(next.sectionOrder),
+    hero: {
+      ctaPrimary: mergeLocalized(next.hero?.ctaPrimary, defaultHomepageSettings.hero.ctaPrimary),
+      ctaSecondary: mergeLocalized(next.hero?.ctaSecondary, defaultHomepageSettings.hero.ctaSecondary),
+      phoneNumber: next.hero?.phoneNumber ?? defaultHomepageSettings.hero.phoneNumber,
+      slides: normalizeHeroSlides(next.hero?.slides),
+    },
+    stats: {
+      items: defaultHomepageSettings.stats.items.map((item, index) =>
+        mergeStat(next.stats?.items?.[index], item),
+      ),
+    },
+    overview: {
+      badge: mergeLocalized(next.overview?.badge, defaultHomepageSettings.overview.badge),
+      title: mergeLocalized(next.overview?.title, defaultHomepageSettings.overview.title),
+      description: mergeLocalized(next.overview?.description, defaultHomepageSettings.overview.description),
+      imageAlt: mergeLocalized(next.overview?.imageAlt, defaultHomepageSettings.overview.imageAlt),
+      imageSrc: next.overview?.imageSrc ?? defaultHomepageSettings.overview.imageSrc,
+      imageTagline: mergeLocalized(next.overview?.imageTagline, defaultHomepageSettings.overview.imageTagline),
+      satisfactionValue: next.overview?.satisfactionValue ?? defaultHomepageSettings.overview.satisfactionValue,
+      satisfactionLabel: mergeLocalized(
+        next.overview?.satisfactionLabel,
+        defaultHomepageSettings.overview.satisfactionLabel,
+      ),
+      items: defaultHomepageSettings.overview.items.map((item, index) =>
+        mergeInfoItem(next.overview?.items?.[index], item),
+      ),
+    },
+    whyChooseUs: {
+      title: mergeLocalized(next.whyChooseUs?.title, defaultHomepageSettings.whyChooseUs.title),
+      items: defaultHomepageSettings.whyChooseUs.items.map((item, index) =>
+        mergeInfoItem(next.whyChooseUs?.items?.[index], item),
+      ),
+    },
+    certificates: {
+      badge: mergeLocalized(next.certificates?.badge, defaultHomepageSettings.certificates.badge),
+      title: mergeLocalized(next.certificates?.title, defaultHomepageSettings.certificates.title),
+      description: mergeLocalized(next.certificates?.description, defaultHomepageSettings.certificates.description),
+      certBadge: mergeLocalized(next.certificates?.certBadge, defaultHomepageSettings.certificates.certBadge),
+      verifiedLabel: mergeLocalized(
+        next.certificates?.verifiedLabel,
+        defaultHomepageSettings.certificates.verifiedLabel,
+      ),
+      autoPlayMs:
+        typeof next.certificates?.autoPlayMs === "number"
+          ? next.certificates.autoPlayMs
+          : defaultHomepageSettings.certificates.autoPlayMs,
+      cards: defaultHomepageSettings.certificates.cards.map((card, index) =>
+        mergeCertificate(next.certificates?.cards?.[index], card),
+      ),
+    },
+    clients: {
+      badge: mergeLocalized(next.clients?.badge, defaultHomepageSettings.clients.badge),
+      title: mergeLocalized(next.clients?.title, defaultHomepageSettings.clients.title),
+      description: mergeLocalized(next.clients?.description, defaultHomepageSettings.clients.description),
+      autoPlayMs:
+        typeof next.clients?.autoPlayMs === "number"
+          ? next.clients.autoPlayMs
+          : defaultHomepageSettings.clients.autoPlayMs,
+      cards: normalizeClientCards(next.clients?.cards),
+    },
+    sections: {
+      services: {
+        title: mergeLocalized(next.sections?.services?.title, defaultHomepageSettings.sections.services.title),
+        subtitle: mergeLocalized(
+          next.sections?.services?.subtitle,
+          defaultHomepageSettings.sections.services.subtitle,
+        ),
+        learnMore: mergeLocalized(
+          next.sections?.services?.learnMore,
+          defaultHomepageSettings.sections.services.learnMore,
+        ),
+      },
+      projects: {
+        title: mergeLocalized(next.sections?.projects?.title, defaultHomepageSettings.sections.projects.title),
+        subtitle: mergeLocalized(
+          next.sections?.projects?.subtitle,
+          defaultHomepageSettings.sections.projects.subtitle,
+        ),
+        viewProject: mergeLocalized(
+          next.sections?.projects?.viewProject,
+          defaultHomepageSettings.sections.projects.viewProject,
+        ),
+        allProjects: mergeLocalized(
+          next.sections?.projects?.allProjects,
+          defaultHomepageSettings.sections.projects.allProjects,
+        ),
+      },
+      cities: {
+        title: mergeLocalized(next.sections?.cities?.title, defaultHomepageSettings.sections.cities.title),
+        subtitle: mergeLocalized(
+          next.sections?.cities?.subtitle,
+          defaultHomepageSettings.sections.cities.subtitle,
+        ),
+        viewCity: mergeLocalized(
+          next.sections?.cities?.viewCity,
+          defaultHomepageSettings.sections.cities.viewCity,
+        ),
+      },
+      branches: {
+        title: mergeLocalized(next.sections?.branches?.title, defaultHomepageSettings.sections.branches.title),
+        subtitle: mergeLocalized(
+          next.sections?.branches?.subtitle,
+          defaultHomepageSettings.sections.branches.subtitle,
+        ),
+        mapHint: mergeLocalized(
+          next.sections?.branches?.mapHint,
+          defaultHomepageSettings.sections.branches.mapHint,
+        ),
+        mainBadge: mergeLocalized(
+          next.sections?.branches?.mainBadge,
+          defaultHomepageSettings.sections.branches.mainBadge,
+        ),
+        branchBadge: mergeLocalized(
+          next.sections?.branches?.branchBadge,
+          defaultHomepageSettings.sections.branches.branchBadge,
+        ),
+        regionLabel: mergeLocalized(
+          next.sections?.branches?.regionLabel,
+          defaultHomepageSettings.sections.branches.regionLabel,
+        ),
+        hoursLabel: mergeLocalized(
+          next.sections?.branches?.hoursLabel,
+          defaultHomepageSettings.sections.branches.hoursLabel,
+        ),
+        openMap: mergeLocalized(
+          next.sections?.branches?.openMap,
+          defaultHomepageSettings.sections.branches.openMap,
+        ),
+      },
+      cta: {
+        title: mergeLocalized(next.sections?.cta?.title, defaultHomepageSettings.sections.cta.title),
+        subtitle: mergeLocalized(next.sections?.cta?.subtitle, defaultHomepageSettings.sections.cta.subtitle),
+        button: mergeLocalized(next.sections?.cta?.button, defaultHomepageSettings.sections.cta.button),
+      },
+      faq: {
+        title: mergeLocalized(next.sections?.faq?.title, defaultHomepageSettings.sections.faq.title),
+        subtitle: mergeLocalized(next.sections?.faq?.subtitle, defaultHomepageSettings.sections.faq.subtitle),
+        items: defaultHomepageSettings.sections.faq.items.map((item, index) => ({
+          question: mergeLocalized(next.sections?.faq?.items?.[index]?.question, item.question),
+          answer: mergeLocalized(next.sections?.faq?.items?.[index]?.answer, item.answer),
+        })),
+      },
+    },
+  }
+}
+
+export function readHomepageSettings(): HomepageSettings {
+  ensureDataFile()
+  try {
+    const raw = fs.readFileSync(DATA_FILE, "utf-8").trim()
+
+    if (!raw) {
+      return writeHomepageSettings(defaultHomepageSettings)
+    }
+
+    return normalizeHomepageSettings(JSON.parse(raw) as Partial<HomepageSettings>)
+  } catch {
+    return writeHomepageSettings(defaultHomepageSettings)
+  }
+}
+
+export function writeHomepageSettings(settings: HomepageSettings): HomepageSettings {
+  ensureDataFile()
+  const normalized = normalizeHomepageSettings(settings)
+  fs.writeFileSync(DATA_FILE, JSON.stringify(normalized, null, 2), "utf-8")
+  return normalized
+}

@@ -2,7 +2,7 @@
 
 import useSWR from "swr"
 import Link from "next/link"
-import { FolderTree, Package, Layers, ArrowRight } from "lucide-react"
+import { FolderTree, Package, Layers, ArrowRight, Settings, MonitorCog, BriefcaseBusiness, Wrench } from "lucide-react"
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
@@ -35,6 +35,10 @@ function StatCard({
 const quickLinks = [
   { label: "Manage Categories", href: "/admin/categories", icon: FolderTree, desc: "Add, edit or remove main product categories" },
   { label: "Manage Products", href: "/admin/products", icon: Package, desc: "Add, edit or remove individual products" },
+  { label: "Manage Projects", href: "/admin/projects", icon: BriefcaseBusiness, desc: "Edit project details, main image, and gallery images" },
+  { label: "Manage Services", href: "/admin/services", icon: Wrench, desc: "Add, edit or remove service pages used across the website" },
+  { label: "Manage Homepage", href: "/admin/homepage", icon: MonitorCog, desc: "Edit hero, counters, certificates, and other homepage sections" },
+  { label: "Manage Settings", href: "/admin/settings", icon: Settings, desc: "Edit branch details, maps, contact image, and contact info" },
 ]
 
 export default function AdminDashboard() {
@@ -49,7 +53,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
         <StatCard
           label="Main Categories"
           value={stats?.totalCategories}
@@ -68,12 +72,24 @@ export default function AdminDashboard() {
           icon={Package}
           color="bg-gray-700"
         />
+        <StatCard
+          label="Total Projects"
+          value={stats?.totalProjects}
+          icon={BriefcaseBusiness}
+          color="bg-[#0f5f4f]"
+        />
+        <StatCard
+          label="Total Services"
+          value={stats?.totalServices}
+          icon={Wrench}
+          color="bg-[#8a8c1a]"
+        />
       </div>
 
       {/* Quick Links */}
       <div>
         <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Quick Actions</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {quickLinks.map((link) => {
             const Icon = link.icon
             return (
@@ -98,7 +114,7 @@ export default function AdminDashboard() {
 
       {/* Info banner */}
       <div className="rounded-xl bg-[#b5b83508] border border-[#b5b83530] px-5 py-4 text-sm text-[#7a7b10]">
-        <strong>Note:</strong> All changes are saved to <code className="bg-[#b5b83515] px-1 py-0.5 rounded text-xs">public/data/products.json</code> and reflected on the website immediately.
+        <strong>Note:</strong> CMS content is stored in <code className="bg-[#b5b83515] px-1 py-0.5 rounded text-xs">public/data/*.json</code> and reflected on the website immediately.
       </div>
     </div>
   )

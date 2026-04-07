@@ -1,6 +1,7 @@
 export interface Service {
   slug: string
   icon: string
+  image: string
   titleAr: string
   titleEn: string
   descriptionAr: string
@@ -17,6 +18,7 @@ export const services: Service[] = [
   {
     slug: "elevator-supply-installation",
     icon: "building",
+    image: "/images/products/montanari-elevator.jpg",
     titleAr: "توريد وتركيب المصاعد",
     titleEn: "Elevator Supply & Installation",
     descriptionAr: "توريد وتركيب أنظمة مصاعد حديثة لجميع أنواع المباني السكنية والتجارية",
@@ -31,6 +33,7 @@ export const services: Service[] = [
   {
     slug: "escalator-supply-installation",
     icon: "stairs",
+    image: "/images/products/montanari-escalator.jpg",
     titleAr: "توريد وتركيب السلالم المتحركة",
     titleEn: "Escalator Supply & Installation",
     descriptionAr: "توريد وتركيب سلالم متحركة عالية الأداء للمولات والفنادق والمحطات",
@@ -45,6 +48,7 @@ export const services: Service[] = [
   {
     slug: "maintenance-repair",
     icon: "wrench",
+    image: "/images/products/cop-controller.jpg",
     titleAr: "الصيانة والإصلاح",
     titleEn: "Maintenance & Repair",
     descriptionAr: "خدمات صيانة وإصلاح شاملة للمصاعد والسلالم المتحركة على مدار السنة",
@@ -59,6 +63,7 @@ export const services: Service[] = [
   {
     slug: "low-current-systems",
     icon: "zap",
+    image: "/images/products/honeywell-bms.jpg",
     titleAr: "أنظمة التيار المنخفض",
     titleEn: "Low Current Systems",
     descriptionAr: "تركيب وصيانة أنظمة التيار المنخفض والأنظمة الأمنية والبطاقات الذكية",
@@ -73,6 +78,7 @@ export const services: Service[] = [
   {
     slug: "modernization-upgrade",
     icon: "refresh",
+    image: "/images/products/sicor-elevator.jpg",
     titleAr: "تحديث وترقية الأنظمة",
     titleEn: "Modernization & Upgrade",
     descriptionAr: "تحديث وترقية المصاعد والسلالم القديمة لتحسين الأداء والسلامة",
@@ -87,6 +93,7 @@ export const services: Service[] = [
   {
     slug: "inspection-certification",
     icon: "check",
+    image: "/images/certificates/certificate-05.webp",
     titleAr: "الفحص والتصديق",
     titleEn: "Inspection & Certification",
     descriptionAr: "فحص شامل وتصديق دولي للمصاعد والسلالم والأنظمة الأمنية",

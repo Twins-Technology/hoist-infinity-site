@@ -2,10 +2,14 @@
 // POST /api/admin/categories        – add a main category
 
 import { NextRequest, NextResponse } from "next/server"
+import { requireAdminAuth } from "@/lib/admin-auth"
 import { readCategories, writeCategories } from "@/lib/data/products-store"
 import type { MainCategory } from "@/lib/data/products"
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const authResponse = await requireAdminAuth(req)
+  if (authResponse) return authResponse
+
   try {
     const categories = readCategories()
     return NextResponse.json(categories)
@@ -15,6 +19,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const authResponse = await requireAdminAuth(req)
+  if (authResponse) return authResponse
+
   try {
     const body: MainCategory = await req.json()
     if (!body.id || !body.nameEn) {

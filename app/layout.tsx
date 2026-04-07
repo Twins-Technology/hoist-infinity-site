@@ -1,19 +1,14 @@
 import type { Metadata, Viewport } from "next"
-import { Cairo, Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
-
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist" })
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
-const cairo = Cairo({ subsets: ["arabic"], variable: "--font-cairo" })
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hoist-t.com"),
   title: {
-    default: "Hoist Infinity | Crane Rental & Heavy Lifting in Saudi Arabia",
+    default: "Hoist Infinity | Elevators, Escalators & Building Systems in Saudi Arabia",
     template: "%s | Hoist Infinity",
   },
   description:
-    "Hoist Infinity - Professional crane rental, heavy lifting, rigging, and transport services in Riyadh, Jeddah, and Dammam, Saudi Arabia.",
+    "Hoist Infinity - Professional elevator, escalator, low-current, and security system solutions in Riyadh, Jeddah, Dammam, and Qassim, Saudi Arabia.",
   openGraph: {
     type: "website",
     siteName: "Hoist Infinity",
@@ -39,7 +34,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable}`}>
+    <html>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
       <body>
         {children}
       </body>

@@ -2,12 +2,16 @@
 // POST /api/admin/categories/[catId]/subcategories
 
 import { NextRequest, NextResponse } from "next/server"
+import { requireAdminAuth } from "@/lib/admin-auth"
 import { readCategories, writeCategories } from "@/lib/data/products-store"
 import type { SubCategory } from "@/lib/data/products"
 
 type Params = { params: Promise<{ catId: string }> }
 
-export async function GET(_req: NextRequest, { params }: Params) {
+export async function GET(req: NextRequest, { params }: Params) {
+  const authResponse = await requireAdminAuth(req)
+  if (authResponse) return authResponse
+
   const { catId } = await params
   const categories = readCategories()
   const cat = categories.find((c) => c.id === catId)
@@ -16,6 +20,9 @@ export async function GET(_req: NextRequest, { params }: Params) {
 }
 
 export async function POST(req: NextRequest, { params }: Params) {
+  const authResponse = await requireAdminAuth(req)
+  if (authResponse) return authResponse
+
   const { catId } = await params
   try {
     const body: SubCategory = await req.json()

@@ -3,6 +3,7 @@
 import { useState } from "react"
 import useSWR from "swr"
 import Image from "next/image"
+import { AdminUploadButton } from "@/components/admin/upload-button"
 import { Plus, Pencil, Trash2, X, ChevronDown, Minus } from "lucide-react"
 import type { MainCategory, Product, ProductSpecification } from "@/lib/data/products"
 
@@ -195,6 +196,12 @@ function ProductRow({
             <InlineField label="Description (EN)" value={form.descriptionEn} onChange={(v) => setForm({ ...form, descriptionEn: v })} textarea />
             <InlineField label="Description (AR)" value={form.descriptionAr} onChange={(v) => setForm({ ...form, descriptionAr: v })} textarea />
             <InlineField label="Image path (e.g. /images/products/foo.jpg)" value={form.image} onChange={(v) => setForm({ ...form, image: v })} />
+            <AdminUploadButton
+              folder="products"
+              accept="image/*"
+              label="Upload Product Image"
+              onUploaded={([path]) => setForm({ ...form, image: path })}
+            />
             <SpecsEditor specs={form.specifications} onChange={(s) => setForm({ ...form, specifications: s })} />
             <div className="flex justify-end gap-3 pt-2">
               <button onClick={() => setEditOpen(false)} className="px-4 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">Cancel</button>
@@ -327,6 +334,12 @@ export default function ProductsPage() {
               <InlineField label="Origin" value={newProduct.origin} onChange={(v) => setNewProduct({ ...newProduct, origin: v })} />
               <InlineField label="Image path" value={newProduct.image} onChange={(v) => setNewProduct({ ...newProduct, image: v })} />
             </div>
+            <AdminUploadButton
+              folder="products"
+              accept="image/*"
+              label="Upload Product Image"
+              onUploaded={([path]) => setNewProduct({ ...newProduct, image: path })}
+            />
             <InlineField label="Description (EN)" value={newProduct.descriptionEn} onChange={(v) => setNewProduct({ ...newProduct, descriptionEn: v })} textarea />
             <InlineField label="Description (AR)" value={newProduct.descriptionAr} onChange={(v) => setNewProduct({ ...newProduct, descriptionAr: v })} textarea />
             <SpecsEditor specs={newProduct.specifications} onChange={(s) => setNewProduct({ ...newProduct, specifications: s })} />

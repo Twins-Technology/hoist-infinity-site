@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import {
+  getAdminSessionFromRequest,
+  isAdminLoginPath,
+  isProtectedAdminPath,
+  normalizeAdminRedirectPath,
+  requireAdminAuth,
+} from "@/lib/admin-auth"
 
 const locales = ["ar", "en"]
 const defaultLocale = "ar"
@@ -13,8 +20,27 @@ function getLocale(request: NextRequest): string {
   return defaultLocale
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  if (isAdminLoginPath(pathname)) {
+    const session = await getAdminSessionFromRequest(request)
+
+    if (session) {
+      const redirectPath = normalizeAdminRedirectPath(
+        request.nextUrl.searchParams.get("next")
+      )
+      return NextResponse.redirect(new URL(redirectPath, request.url))
+    }
+
+    return NextResponse.next()
+  }
+
+  if (isProtectedAdminPath(pathname)) {
+    const authResponse = await requireAdminAuth(request)
+    if (authResponse) return authResponse
+    return NextResponse.next()
+  }
 
   // Check if the pathname starts with a locale
   const pathnameHasLocale = locales.some(
@@ -42,5 +68,9 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|images|favicon.ico|robots.txt|sitemap.xml).*)"],
+  matcher: [
+    "/admin/:path*",
+    "/api/admin/:path*",
+    "/((?!_next|api|images|favicon.ico|robots.txt|sitemap.xml).*)",
+  ],
 }

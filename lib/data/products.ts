@@ -21,6 +21,7 @@ export interface SubCategory {
   nameAr: string
   nameEn: string
   icon: string
+  image?: string
   products: Product[]
 }
 
@@ -32,10 +33,43 @@ export interface MainCategory {
   descriptionEn: string
   color: string
   iconName: string
+  image?: string
   subCategories: SubCategory[]
 }
 
-export const mainCategories: MainCategory[] = [
+const mainCategoryImageMap: Record<string, string> = {
+  elevators: "/images/categories/elevators.png",
+  security: "/images/categories/security.png",
+  lowcurrent: "/images/categories/lowcurrent.png",
+}
+
+const subCategoryImageMap: Record<string, string> = {
+  "elevator-machines": "/images/subcategories/elevator-machines.png",
+  "elevator-cabins": "/images/subcategories/elevator-cabins.png",
+  "door-devices": "/images/subcategories/door-devices.png",
+  "elevator-controllers": "/images/subcategories/elevator-controllers.png",
+  cctv: "/images/subcategories/cctv.png",
+  "access-control": "/images/subcategories/access-control.png",
+  "security-gates": "/images/subcategories/security-gates.png",
+  "alarm-systems": "/images/subcategories/alarm-systems.png",
+  networking: "/images/subcategories/networking.png",
+  "public-address": "/images/subcategories/public-address.png",
+  bms: "/images/subcategories/bms.png",
+  intercom: "/images/subcategories/intercom.png",
+}
+
+export function withCategoryMedia(categories: MainCategory[]): MainCategory[] {
+  return categories.map((category) => ({
+    ...category,
+    image: category.image ?? mainCategoryImageMap[category.id],
+    subCategories: category.subCategories.map((subCategory) => ({
+      ...subCategory,
+      image: subCategory.image ?? subCategoryImageMap[subCategory.id] ?? subCategory.products[0]?.image,
+    })),
+  }))
+}
+
+export const mainCategories: MainCategory[] = withCategoryMedia([
   // ─────────────────────────────────────────────
   // 1. ELEVATORS
   // ─────────────────────────────────────────────
@@ -634,4 +668,4 @@ export const mainCategories: MainCategory[] = [
       },
     ],
   },
-]
+])

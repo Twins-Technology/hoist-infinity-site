@@ -3,6 +3,7 @@
 import { useState } from "react"
 import useSWR from "swr"
 import { Plus, Pencil, Trash2, ChevronDown, ChevronRight, Layers, X, Check } from "lucide-react"
+import { AdminUploadButton } from "@/components/admin/upload-button"
 import type { MainCategory, SubCategory } from "@/lib/data/products"
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
@@ -57,7 +58,7 @@ function SubCategoryRow({
   onRefresh: () => void
 }) {
   const [editing, setEditing] = useState(false)
-  const [form, setForm] = useState({ nameEn: sub.nameEn, nameAr: sub.nameAr, icon: sub.icon })
+  const [form, setForm] = useState({ nameEn: sub.nameEn, nameAr: sub.nameAr, icon: sub.icon, image: sub.image ?? "" })
   const [saving, setSaving] = useState(false)
 
   async function save() {
@@ -95,6 +96,18 @@ function SubCategoryRow({
             onChange={(e) => setForm({ ...form, nameAr: e.target.value })}
             placeholder="Name (AR)"
           />
+          <input
+            className="flex-1 border border-gray-200 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-[#b5b835]"
+            value={form.image}
+            onChange={(e) => setForm({ ...form, image: e.target.value })}
+            placeholder="Image path (/images/...png)"
+          />
+          <AdminUploadButton
+            folder="categories"
+            accept="image/*"
+            label="Upload"
+            onUploaded={([path]) => setForm({ ...form, image: path })}
+          />
           <button onClick={save} disabled={saving} className="p-1.5 rounded-lg bg-[#b5b835] text-white hover:bg-[#9fa120] transition-colors">
             <Check className="w-3.5 h-3.5" />
           </button>
@@ -131,10 +144,16 @@ function CategoryCard({
 }) {
   const [expanded, setExpanded] = useState(false)
   const [editMode, setEditMode] = useState(false)
-  const [form, setForm] = useState({ nameEn: cat.nameEn, nameAr: cat.nameAr, descriptionEn: cat.descriptionEn, descriptionAr: cat.descriptionAr })
+  const [form, setForm] = useState({
+    nameEn: cat.nameEn,
+    nameAr: cat.nameAr,
+    descriptionEn: cat.descriptionEn,
+    descriptionAr: cat.descriptionAr,
+    image: cat.image ?? "",
+  })
   const [saving, setSaving] = useState(false)
   const [addSubOpen, setAddSubOpen] = useState(false)
-  const [newSub, setNewSub] = useState({ id: "", nameEn: "", nameAr: "", icon: "package" })
+  const [newSub, setNewSub] = useState({ id: "", nameEn: "", nameAr: "", icon: "package", image: "" })
   const [addingPub, setAddingPub] = useState(false)
 
   async function saveCategory() {
@@ -165,7 +184,7 @@ function CategoryCard({
     })
     setAddingPub(false)
     setAddSubOpen(false)
-    setNewSub({ id: "", nameEn: "", nameAr: "", icon: "package" })
+    setNewSub({ id: "", nameEn: "", nameAr: "", icon: "package", image: "" })
     onRefresh()
   }
 
@@ -229,6 +248,13 @@ function CategoryCard({
             <InlineField label="Name (AR)" value={form.nameAr} onChange={(v) => setForm({ ...form, nameAr: v })} />
             <InlineField label="Description (EN)" value={form.descriptionEn} onChange={(v) => setForm({ ...form, descriptionEn: v })} />
             <InlineField label="Description (AR)" value={form.descriptionAr} onChange={(v) => setForm({ ...form, descriptionAr: v })} />
+            <InlineField label="Image path (/images/...png)" value={form.image} onChange={(v) => setForm({ ...form, image: v })} />
+            <AdminUploadButton
+              folder="categories"
+              accept="image/*"
+              label="Upload Category Image"
+              onUploaded={([path]) => setForm({ ...form, image: path })}
+            />
             <div className="flex justify-end gap-3 pt-2">
               <button onClick={() => setEditMode(false)} className="px-4 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">Cancel</button>
               <button onClick={saveCategory} disabled={saving} className="px-4 py-2 text-sm rounded-lg bg-[#b5b835] text-white hover:bg-[#9fa120] transition-colors disabled:opacity-60">
@@ -246,6 +272,13 @@ function CategoryCard({
             <InlineField label="ID (slug, e.g. elevator-machines)" value={newSub.id} onChange={(v) => setNewSub({ ...newSub, id: v.toLowerCase().replace(/\s+/g, "-") })} />
             <InlineField label="Name (EN)" value={newSub.nameEn} onChange={(v) => setNewSub({ ...newSub, nameEn: v })} />
             <InlineField label="Name (AR)" value={newSub.nameAr} onChange={(v) => setNewSub({ ...newSub, nameAr: v })} />
+            <InlineField label="Image path (/images/...png)" value={newSub.image} onChange={(v) => setNewSub({ ...newSub, image: v })} />
+            <AdminUploadButton
+              folder="categories"
+              accept="image/*"
+              label="Upload Sub-Category Image"
+              onUploaded={([path]) => setNewSub({ ...newSub, image: path })}
+            />
             <InlineField label="Icon name (lucide icon slug)" value={newSub.icon} onChange={(v) => setNewSub({ ...newSub, icon: v })} />
             <div className="flex justify-end gap-3 pt-2">
               <button onClick={() => setAddSubOpen(false)} className="px-4 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">Cancel</button>
@@ -264,7 +297,16 @@ function CategoryCard({
 export default function CategoriesPage() {
   const { data: categories, mutate } = useSWR<MainCategory[]>("/api/admin/categories", fetcher)
   const [addOpen, setAddOpen] = useState(false)
-  const [newCat, setNewCat] = useState({ id: "", nameEn: "", nameAr: "", descriptionEn: "", descriptionAr: "", color: "from-blue-500 to-blue-700", iconName: "package" })
+  const [newCat, setNewCat] = useState({
+    id: "",
+    nameEn: "",
+    nameAr: "",
+    descriptionEn: "",
+    descriptionAr: "",
+    color: "from-blue-500 to-blue-700",
+    iconName: "package",
+    image: "",
+  })
   const [adding, setAdding] = useState(false)
 
   async function addCategory() {
@@ -277,7 +319,16 @@ export default function CategoriesPage() {
     })
     setAdding(false)
     setAddOpen(false)
-    setNewCat({ id: "", nameEn: "", nameAr: "", descriptionEn: "", descriptionAr: "", color: "from-blue-500 to-blue-700", iconName: "package" })
+    setNewCat({
+      id: "",
+      nameEn: "",
+      nameAr: "",
+      descriptionEn: "",
+      descriptionAr: "",
+      color: "from-blue-500 to-blue-700",
+      iconName: "package",
+      image: "",
+    })
     mutate()
   }
 
@@ -320,6 +371,13 @@ export default function CategoriesPage() {
             <InlineField label="Name (AR)" value={newCat.nameAr} onChange={(v) => setNewCat({ ...newCat, nameAr: v })} />
             <InlineField label="Description (EN)" value={newCat.descriptionEn} onChange={(v) => setNewCat({ ...newCat, descriptionEn: v })} />
             <InlineField label="Description (AR)" value={newCat.descriptionAr} onChange={(v) => setNewCat({ ...newCat, descriptionAr: v })} />
+            <InlineField label="Image path (/images/...png)" value={newCat.image} onChange={(v) => setNewCat({ ...newCat, image: v })} />
+            <AdminUploadButton
+              folder="categories"
+              accept="image/*"
+              label="Upload Category Image"
+              onUploaded={([path]) => setNewCat({ ...newCat, image: path })}
+            />
             <div className="flex justify-end gap-3 pt-2">
               <button onClick={() => setAddOpen(false)} className="px-4 py-2 text-sm rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors">Cancel</button>
               <button onClick={addCategory} disabled={adding || !newCat.id || !newCat.nameEn} className="px-4 py-2 text-sm rounded-lg bg-[#b5b835] text-white hover:bg-[#9fa120] transition-colors disabled:opacity-60">

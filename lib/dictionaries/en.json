@@ -19,11 +19,12 @@
     "contact": "Contact",
     "quote": "Get a Quote",
     "callUs": "Call Us",
+    "downloadProfile": "Company Profile",
     "switchLang": "العربية"
   },
   "hero": {
     "title": "Elevators, Escalators & Integrated Building Solutions in Saudi Arabia",
-    "subtitle": "Professional elevator and escalator supply, installation, maintenance, plus low-current systems and security solutions in Riyadh, Jeddah, and Dammam",
+    "subtitle": "Professional elevator and escalator supply, installation, maintenance, plus low-current systems and security solutions in Riyadh, Jeddah, Dammam, and Qassim",
     "cta1": "Request a Quote",
     "cta2": "Call Now"
   },
@@ -49,6 +50,7 @@
     "subtitle": "Explore our completed projects across Saudi Arabia",
     "viewProject": "View Project",
     "allProjects": "All Projects",
+    "gallery": "Project Gallery",
     "client": "Client",
     "city": "City",
     "service": "Service",
@@ -99,9 +101,45 @@
     "why2Title": "Quality Equipment",
     "why2Desc": "Latest elevators and escalators from leading international manufacturers",
     "why3Title": "Comprehensive Coverage",
-    "why3Desc": "Serving all major cities: Riyadh, Jeddah, Dammam with maintenance and support",
+    "why3Desc": "Serving all major cities: Riyadh, Jeddah, Dammam, and Qassim with maintenance and support",
     "why4Title": "Emergency Support",
     "why4Desc": "24/7 maintenance and emergency response team for critical situations"
+  },
+  "aboutBlock": {
+    "badge": "Hoist Infinity",
+    "title": "Leaders in the Elevator Industry Across the Kingdom",
+    "description": "Since our founding, we have focused on delivering elevators, escalators, security systems, IT services, and low-current systems with strong quality standards, dependable execution, and ongoing support across Saudi Arabia.",
+    "imageAlt": "Hoist Infinity team",
+    "satisfactionValue": "98%",
+    "satisfactionLabel": "Customer satisfaction",
+    "visionTitle": "Our Vision",
+    "visionDesc": "To be the first choice for elevators, escalators, security systems, IT services, and low-current systems throughout the Kingdom.",
+    "missionTitle": "Our Mission",
+    "missionDesc": "To deliver safe and dependable solutions that exceed client expectations in supply, installation, and maintenance.",
+    "valuesTitle": "Our Values",
+    "valuesDesc": "Quality, safety, innovation, and a consistent commitment to serving our clients in every project."
+  },
+  "aboutShowcase": {
+    "badge": "About Us",
+    "title": "We turn vertical mobility solutions into dependable operational value",
+    "description": "At Hoist Infinity, we combine technical depth, execution quality, and responsive support to deliver sustainable elevator, escalator, security, and low-current solutions across major sectors in Saudi Arabia.",
+    "button": "Talk to Our Team",
+    "item1Title": "Integrated building solutions",
+    "item1Desc": "We handle supply, installation, and commissioning for elevators, escalators, and connected building systems through one coordinated delivery path.",
+    "item2Title": "Continuous safety and reliability",
+    "item2Desc": "Our work is built around high safety standards, stable performance, and close attention to practical operating requirements.",
+    "item3Title": "Flexible project execution",
+    "item3Desc": "We support residential, commercial, hospitality, and public-sector projects with solutions tailored to each scope.",
+    "item4Title": "Fast support and maintenance",
+    "item4Desc": "Our teams stay engaged after handover with structured maintenance plans and responsive technical support.",
+    "gallery1Title": "Elevator supply and installation",
+    "gallery1Desc": "Configured solutions for residential and commercial developments with precise execution standards.",
+    "gallery2Title": "Escalator systems",
+    "gallery2Desc": "Designed and delivered to support daily movement in malls and high-traffic facilities.",
+    "gallery3Title": "Security and low-current systems",
+    "gallery3Desc": "Integrated monitoring, control, and technical infrastructure for smarter facilities.",
+    "gallery4Title": "Ongoing maintenance and operations",
+    "gallery4Desc": "Preventive support programs and fast response workflows to keep systems performing reliably."
   },
   "contact": {
     "title": "Contact Us",
@@ -119,7 +157,9 @@
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "addressLabel": "Address",
-    "whatsapp": "Chat on WhatsApp"
+    "whatsapp": "Chat on WhatsApp",
+    "mapLabel": "Branch Location",
+    "openMap": "Open in Google Maps"
   },
   "quote": {
     "title": "Request a Quote",
@@ -166,13 +206,46 @@
     "projectsIn": "Our Projects in",
     "contactIn": "Contact Our Office in"
   },
+  "branches": {
+    "title": "Our Branch Network",
+    "subtitle": "Explore Hoist Infinity branches and click any branch on the map to view its contact details and coverage area.",
+    "branchListTitle": "Available branches",
+    "mapHint": "Click any highlighted point on the map to view branch information.",
+    "mainBadge": "Headquarters",
+    "branchBadge": "Branch",
+    "regionLabel": "Coverage area",
+    "hoursLabel": "Working hours",
+    "openMap": "Open in Maps"
+  },
+  "certificatesSlider": {
+    "badge": "Our Certifications",
+    "title": "Certifications that reinforce our quality commitment",
+    "description": "This continuous showcase highlights selected certificates and approvals that strengthen the credibility of Hoist Infinity and support confidence in our work.",
+    "certBadge": "Certificate",
+    "verifiedLabel": "Verified",
+    "card1Title": "ISO 14001:2015",
+    "card1Subtitle": "Environmental management system certification covering elevator, escalator, and building maintenance activities.",
+    "card2Title": "Certificate of Authorization",
+    "card2Subtitle": "Authorization document issued by Japan Fuji Machinery & Electric Co., Limited for related elevator equipment activities.",
+    "card3Title": "ISO Registration Certificate",
+    "card3Subtitle": "Supporting registration copy reflecting environmental management compliance across operational scope.",
+    "card4Title": "Environmental Management Approval",
+    "card4Subtitle": "Additional documented proof of continued adherence to ISO 14001:2015 requirements in execution and maintenance work.",
+    "card5Title": "Certificate of Compliance",
+    "card5Subtitle": "Technical conformity certificate for specified elevator product models under the standards stated in the document."
+  },
+  "clientsSlider": {
+    "badge": "Our Clients",
+    "title": "Partnerships We Are Proud Of",
+    "description": "We serve development, hospitality, healthcare, infrastructure, and industrial entities across Saudi Arabia through long-term relationships built on quality, responsiveness, and dependable execution."
+  },
   "faq": {
     "title": "Frequently Asked Questions",
     "subtitle": "Answers to the most common questions about our services",
     "q1": "What elevator and escalator brands do you work with?",
-    "a1": "We partner with leading international manufacturers including Otis, Schindler, Kone, and ThyssenKrupp to provide high-quality equipment suited to your building requirements.",
+    "a1": "We work with selected international and regional manufacturers featured in our catalog, including Montanari, SICOR, COP, Hikvision, Honeywell, ZKTeco, and other approved suppliers depending on the project scope.",
     "q2": "Do you cover all regions of Saudi Arabia?",
-    "a2": "Yes, we have main offices in Riyadh, Jeddah, and Dammam, and provide installation and maintenance services throughout the Kingdom of Saudi Arabia.",
+    "a2": "Yes, we have branches in Riyadh, Jeddah, Dammam, and Qassim, and provide installation and maintenance services throughout the Kingdom of Saudi Arabia.",
     "q3": "How long does the elevator installation take?",
     "a3": "Installation time depends on the building structure and elevator complexity. Typically, a standard installation takes 2-4 months. We provide detailed timelines during the planning phase.",
     "q4": "Do you provide maintenance contracts?",
@@ -182,10 +255,146 @@
     "q6": "What security and low-current systems do you install?",
     "a6": "We install access control systems, surveillance cameras, alarm systems, smart locks, and building network infrastructure tailored to your facility requirements."
   },
+  "legal": {
+    "companyLabel": "Business name",
+    "companyName": "Hoist Infinity",
+    "unifiedNumberLabel": "Unified number",
+    "unifiedNumber": "7003007833",
+    "jurisdictionLabel": "Jurisdiction",
+    "jurisdiction": "Kingdom of Saudi Arabia",
+    "updatedLabel": "Last updated",
+    "updatedAt": "April 5, 2026",
+    "stampTop": "Legal Document",
+    "stampBottom": "KSA COMPLIANCE",
+    "noteTitle": "Regulatory note",
+    "contactLabel": "Legal contact",
+    "contactValue": "info@hoist-t.com | +966 11 000 0000",
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "This policy explains how Hoist Infinity collects, processes, and protects personal data through its website in line with applicable laws and regulations in the Kingdom of Saudi Arabia.",
+      "note": "This policy applies to the extent consistent with the laws in force in the Kingdom of Saudi Arabia, particularly the Personal Data Protection Law, the E-Commerce Law, and related regulations.",
+      "sections": [
+        {
+          "title": "Scope of this policy",
+          "paragraphs": [
+            "This policy applies to all visitors and users of the Hoist Infinity website and its connected services and electronic forms, including contact requests, quotation requests, and profile downloads.",
+            "By using this website, you acknowledge that you have reviewed this policy and agree to the processing of your data within the limits necessary to provide services, content, and business-related communication."
+          ]
+        },
+        {
+          "title": "Data we may collect",
+          "paragraphs": [
+            "We follow the principle of data minimization and only collect information required for a legitimate and specific purpose."
+          ],
+          "bullets": [
+            "Identity and contact details such as name, phone number, email address, and company name.",
+            "Project and request details such as city, requested service, project description, timeline, and budget range.",
+            "Basic technical information such as IP address, browser type, device data, and usage information necessary for website security and performance."
+          ]
+        },
+        {
+          "title": "How we use personal data",
+          "bullets": [
+            "To respond to inquiries, contact requests, and quotation requests.",
+            "To prepare suitable technical and commercial proposals for products and services.",
+            "To improve user experience, website quality, system performance, and operational security.",
+            "To comply with regulatory requirements and maintain records where required."
+          ]
+        },
+        {
+          "title": "Disclosure and sharing",
+          "paragraphs": [
+            "Hoist Infinity does not sell personal data or trade in it. Data may be shared when necessary with technical or operational service providers, professional advisers, or competent authorities where such sharing is lawful, necessary, and proportionate.",
+            "Where processing by third parties is required, we seek to ensure appropriate confidentiality, security, and compliance standards."
+          ]
+        },
+        {
+          "title": "Data subject rights",
+          "paragraphs": [
+            "Subject to applicable law in Saudi Arabia, a data subject may request to know what personal data is processed, request access to it, request correction or completion, and request destruction where the legitimate purpose for retention no longer exists, in accordance with the relevant legal controls.",
+            "Privacy-related requests may be submitted through the official contact channels listed on this page, and we may request reasonable verification before fulfilling any request."
+          ]
+        },
+        {
+          "title": "Retention and protection",
+          "paragraphs": [
+            "We retain personal data only for as long as necessary to fulfil legitimate purposes or to meet contractual, operational, or regulatory requirements, after which it is deleted, destroyed, or anonymized as appropriate.",
+            "We implement reasonable technical and organizational measures to protect personal data from unauthorized access, loss, disclosure, or misuse."
+          ]
+        },
+        {
+          "title": "Cookies and updates",
+          "paragraphs": [
+            "The website may use cookies or similar technologies for essential operational and analytical purposes that help improve browsing experience and measure performance.",
+            "Hoist Infinity may update this policy from time to time. Continued use of the website after publication of an updated version constitutes acceptance of those changes within the limits allowed by law."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and Conditions",
+      "subtitle": "These terms and conditions govern your use of the Hoist Infinity website and its related services and content in or in connection with business conducted in the Kingdom of Saudi Arabia.",
+      "note": "These terms have been drafted as an operational legal framework aligned with Hoist Infinity's business activity in Saudi Arabia and shall be interpreted in a manner consistent with applicable laws and regulations.",
+      "sections": [
+        {
+          "title": "Acceptance and scope",
+          "paragraphs": [
+            "Your access to or use of the website, any page, form, or service available through it constitutes your acceptance of these terms and conditions and related policies.",
+            "If you use the website on behalf of an entity, you confirm that you have the authority to bind that entity to these terms."
+          ]
+        },
+        {
+          "title": "Nature of services and content",
+          "paragraphs": [
+            "The website provides informational material about Hoist Infinity services and products in elevators, escalators, security systems, IT services, and low-current solutions, as well as contact and quotation request tools.",
+            "All information displayed on the website is for general informational or marketing purposes and does not constitute a binding contractual offer unless confirmed through an approved written agreement or official quotation."
+          ]
+        },
+        {
+          "title": "Requests and quotations",
+          "bullets": [
+            "All requests, inquiries, and technical studies are subject to review and evaluation before approval.",
+            "Prices, specifications, and delivery periods may vary depending on project scope, site conditions, approvals, and supply requirements.",
+            "Submitting a form through the website does not in itself constitute acceptance of supply, execution, or contracting."
+          ]
+        },
+        {
+          "title": "Acceptable website use",
+          "bullets": [
+            "You must not use the website in an unlawful manner or in a way that violates regulations, public order, or third-party rights.",
+            "You must not attempt to disrupt the website or gain unauthorized access to systems, data, or technical infrastructure.",
+            "You must not submit false, misleading, or impersonated information through any form or communication channel."
+          ]
+        },
+        {
+          "title": "Intellectual property",
+          "paragraphs": [
+            "All text, logos, visual assets, data, images, designs, and content on the website are owned by Hoist Infinity or used under lawful authorization and are protected by applicable laws.",
+            "No part of the content may be copied, republished, distributed, or exploited without prior written permission except to the extent permitted by law."
+          ]
+        },
+        {
+          "title": "Disclaimers and limitation of liability",
+          "paragraphs": [
+            "Hoist Infinity seeks to keep website information accurate and current, but the website and its content are provided subject to availability and may be updated, changed, or interrupted from time to time.",
+            "Hoist Infinity shall not be liable for indirect or consequential loss arising from website use or reliance on its content except to the extent required by law or expressly set out in a written agreement."
+          ]
+        },
+        {
+          "title": "Governing law and amendments",
+          "paragraphs": [
+            "These terms and conditions are governed by and interpreted in accordance with the laws of the Kingdom of Saudi Arabia, and competent authorities in Saudi Arabia shall have jurisdiction over any related dispute unless otherwise agreed in writing.",
+            "Hoist Infinity may amend these terms and conditions at any time, and amendments become effective upon publication on the website unless stated otherwise."
+          ]
+        }
+      ]
+    }
+  },
   "cta": {
     "title": "Ready to Elevate Your Building?",
     "subtitle": "Contact us today for expert elevator, escalator, and security system solutions",
-    "button": "Request a Consultation"
+    "button": "Request a Consultation",
+    "catalogButton": "Cataloge Download"
   },
   "footer": {
     "description": "Hoist Infinity - Elevators, Escalators & Building Systems - Your trusted partner in Saudi Arabia",
@@ -194,12 +403,14 @@
     "contactUs": "Contact Us",
     "rights": "All rights reserved",
     "privacy": "Privacy Policy",
-    "terms": "Terms & Conditions"
+    "terms": "Terms & Conditions",
+    "poweredBy": "Powered by"
   },
   "common": {
     "riyadh": "Riyadh",
     "jeddah": "Jeddah",
     "dammam": "Dammam",
+    "qassim": "Qassim",
     "saudiArabia": "Saudi Arabia",
     "loading": "Loading...",
     "error": "An error occurred",

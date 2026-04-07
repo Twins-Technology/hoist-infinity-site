@@ -5,10 +5,14 @@ import { ArrowLeft, ArrowRight, Phone, MapPin, Mail, Briefcase, Calendar } from 
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { type Locale, getDictionary, locales } from "@/lib/i18n"
-import { cities, getCityBySlug } from "@/lib/data/cities"
-import { services } from "@/lib/data/services"
-import { getProjectsByCity } from "@/lib/data/projects"
+import { cities, getCityEmbedMapUrl } from "@/lib/data/cities"
+import { getManagedCityBySlug, readSiteSettings } from "@/lib/data/site-settings-store"
+import { readServices } from "@/lib/data/services-store"
+import { readProjectsByCity } from "@/lib/data/projects-store"
 import { CtaBanner } from "@/components/sections/cta-banner"
+import { BranchLocationMap } from "@/components/sections/branch-location-map"
+
+export const dynamic = "force-dynamic"
 
 export async function generateStaticParams() {
   const params: { locale: string; slug: string }[] = []
@@ -26,7 +30,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
   const { locale, slug } = await params
-  const city = getCityBySlug(slug)
+  const city = getManagedCityBySlug(slug)
   if (!city) return { title: "Not Found" }
   const dict = await getDictionary(locale as Locale)
 
@@ -35,8 +39,8 @@ export async function generateMetadata({
   return {
     title:
       locale === "ar"
-        ? `خدمات الرفع الثقيل وتأجير الرافعات في ${cityName} | هويست`
-        : `Heavy Lifting & Crane Rental in ${cityName} | Hoist`,
+        ? `حلول المصاعد والسلالم وأنظمة الأمان في ${cityName} | هويست إنفينيتي`
+        : `Elevator, Escalator & Security Solutions in ${cityName} | Hoist Infinity`,
     description:
       locale === "ar" ? city.descriptionAr : city.descriptionEn,
     alternates: {
@@ -55,16 +59,21 @@ export default async function CityPage({
   params: Promise<{ locale: string; slug: string }>
 }) {
   const { locale, slug } = await params
-  const city = getCityBySlug(slug)
+  const settings = readSiteSettings()
+  const city = settings.cities.find((item) => item.slug === slug)
   if (!city) notFound()
 
   const dict = await getDictionary(locale as Locale)
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight
+  const services = readServices()
 
   const cityName = locale === "ar" ? city.nameAr : city.nameEn
   const cityDesc = locale === "ar" ? city.descriptionAr : city.descriptionEn
   const address = locale === "ar" ? city.addressAr : city.addressEn
-  const cityProjects = getProjectsByCity(slug)
+  const cityProjects = readProjectsByCity(slug)
+  const cityRegion = locale === "ar" ? city.regionAr : city.regionEn
+  const cityHours = locale === "ar" ? city.hoursAr : city.hoursEn
+  const cityMapTitle = `${dict.contact.mapLabel} ${cityName}`
 
   return (
     <>
@@ -156,38 +165,57 @@ export default async function CityPage({
           <h2 className="text-2xl font-bold text-foreground mb-8">
             {dict.cities.contactIn} {cityName}
           </h2>
-          <Card className="max-w-lg">
-            <CardContent className="p-8">
+          <div className="grid gap-8 xl:grid-cols-[0.95fr_1.05fr]">
+            <Card className="h-full">
+              <CardContent className="p-8">
               <div className="flex flex-col gap-4 text-muted-foreground">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-accent mt-0.5 shrink-0" />
-                  <span>{address}</span>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-accent mt-0.5 shrink-0" />
+                    <span>{address}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone className="w-5 h-5 text-accent shrink-0" />
+                    <a href={`tel:${city.phone}`} className="hover:text-accent transition-colors" dir="ltr">
+                      {city.phone}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-accent shrink-0" />
+                    <a href={`mailto:${settings.contactEmail}`} className="hover:text-accent transition-colors">
+                      {settings.contactEmail}
+                    </a>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Briefcase className="w-5 h-5 text-accent mt-0.5 shrink-0" />
+                    <span>{cityRegion}</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Calendar className="w-5 h-5 text-accent mt-0.5 shrink-0" />
+                    <span>{cityHours}</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-accent shrink-0" />
-                  <a href={`tel:${city.phone}`} className="hover:text-accent transition-colors" dir="ltr">
-                    {city.phone}
-                  </a>
+                <div className="mt-6 flex gap-3 flex-wrap">
+                  <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Link href={`/${locale}/quote`}>{dict.cta.button}</Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <a href={`https://wa.me/${settings.whatsappNumber}`} target="_blank" rel="noopener noreferrer">
+                      {dict.contact.whatsapp}
+                    </a>
+                  </Button>
                 </div>
-                <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-accent shrink-0" />
-                  <a href="mailto:info@hoist-t.com" className="hover:text-accent transition-colors">
-                    info@hoist-t.com
-                  </a>
-                </div>
-              </div>
-              <div className="mt-6 flex gap-3 flex-wrap">
-                <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
-                  <Link href={`/${locale}/quote`}>{dict.cta.button}</Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <a href={`https://wa.me/966110000000`} target="_blank" rel="noopener noreferrer">
-                    {dict.contact.whatsapp}
-                  </a>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+
+            <BranchLocationMap
+              locale={locale as Locale}
+              title={cityMapTitle}
+              subtitle={address}
+              embedUrl={getCityEmbedMapUrl(city)}
+              mapUrl={city.mapUrl}
+              actionLabel={dict.contact.openMap}
+            />
+          </div>
         </div>
       </section>
 

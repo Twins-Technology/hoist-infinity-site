@@ -1,16 +1,20 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, CheckCircle2, Shield, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { type Locale, getDictionary } from "@/lib/i18n"
-import { services, getServiceBySlug } from "@/lib/data/services"
-import { getProjectsByService } from "@/lib/data/projects"
+import { readServiceBySlug, readServices } from "@/lib/data/services-store"
+import { readProjectsByService } from "@/lib/data/projects-store"
 import { JsonLd, getServiceSchema } from "@/components/seo/json-ld"
+
+export const dynamic = "force-dynamic"
 
 export async function generateStaticParams() {
   const params: { locale: string; slug: string }[] = []
+  const services = readServices()
   for (const locale of ["ar", "en"]) {
     for (const service of services) {
       params.push({ locale, slug: service.slug })
@@ -25,7 +29,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>
 }): Promise<Metadata> {
   const { locale, slug } = await params
-  const service = getServiceBySlug(slug)
+  const service = readServiceBySlug(slug)
   if (!service) return {}
 
   const title = locale === "ar" ? service.titleAr : service.titleEn
@@ -50,7 +54,7 @@ export default async function ServiceDetailPage({
   params: Promise<{ locale: string; slug: string }>
 }) {
   const { locale, slug } = await params
-  const service = getServiceBySlug(slug)
+  const service = readServiceBySlug(slug)
   if (!service) notFound()
 
   const dict = await getDictionary(locale as Locale)
@@ -59,12 +63,14 @@ export default async function ServiceDetailPage({
   const overview = locale === "ar" ? service.overviewAr : service.overviewEn
   const capabilities = locale === "ar" ? service.capabilitiesAr : service.capabilitiesEn
   const safety = locale === "ar" ? service.safetyAr : service.safetyEn
-  const relatedProjects = getProjectsByService(slug)
+  const relatedProjects = readProjectsByService(slug)
+  const Icon = iconMap[service.icon] || Settings
 
   const cityNames: Record<string, Record<string, string>> = {
     riyadh: { ar: "الرياض", en: "Riyadh" },
     jeddah: { ar: "جدة", en: "Jeddah" },
     dammam: { ar: "الدمام", en: "Dammam" },
+    qassim: { ar: "القصيم", en: "Qassim" },
   }
 
   return (
@@ -95,6 +101,22 @@ export default async function ServiceDetailPage({
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-12">
+              <div className="relative overflow-hidden rounded-[2rem] border border-border bg-muted shadow-sm">
+                <div className="relative h-[260px] sm:h-[320px] lg:h-[360px]">
+                  <Image
+                    src={service.image}
+                    alt={title}
+                    fill
+                    priority
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/75 via-primary/15 to-transparent" />
+                  <div className="absolute start-5 top-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/92 text-accent shadow-sm backdrop-blur-sm">
+                    <Icon className="h-7 w-7" />
+                  </div>
+                </div>
+              </div>
+
               {/* Capabilities */}
               <div>
                 <h2 className="text-2xl font-bold text-foreground mb-6">

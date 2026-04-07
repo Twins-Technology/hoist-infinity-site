@@ -7,8 +7,13 @@ import {
   LayoutDashboard,
   Package,
   FolderTree,
+  MonitorCog,
+  Settings,
+  Wrench,
+  BriefcaseBusiness,
   ChevronRight,
   ExternalLink,
+  LogOut,
 } from "lucide-react"
 
 const navItems = [
@@ -27,6 +32,26 @@ const navItems = [
     label: "Products",
     href: "/admin/products",
     icon: Package,
+  },
+  {
+    label: "Projects",
+    href: "/admin/projects",
+    icon: BriefcaseBusiness,
+  },
+  {
+    label: "Services",
+    href: "/admin/services",
+    icon: Wrench,
+  },
+  {
+    label: "Homepage",
+    href: "/admin/homepage",
+    icon: MonitorCog,
+  },
+  {
+    label: "Settings",
+    href: "/admin/settings",
+    icon: Settings,
   },
 ]
 
@@ -83,6 +108,15 @@ export function AdminSidebar() {
           <ExternalLink className="w-4 h-4 flex-shrink-0" />
           <span>View Website</span>
         </Link>
+        <form action="/api/admin/auth/logout" method="post" className="mt-1">
+          <button
+            type="submit"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+          >
+            <LogOut className="w-4 h-4 flex-shrink-0" />
+            <span>Sign Out</span>
+          </button>
+        </form>
       </div>
     </aside>
   )

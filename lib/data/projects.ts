@@ -6,7 +6,7 @@ export interface Project {
   summaryEn: string
   clientAr: string
   clientEn: string
-  city: "riyadh" | "jeddah" | "dammam"
+  city: "riyadh" | "jeddah" | "dammam" | "qassim"
   serviceSlug: string
   durationAr: string
   durationEn: string
@@ -17,6 +17,8 @@ export interface Project {
   resultsAr: string
   resultsEn: string
   image: string
+  gallery?: string[]
+  galleryLayout?: "featured-grid" | "uniform-grid" | "stacked"
 }
 
 export const projects: Project[] = [
@@ -38,7 +40,7 @@ export const projects: Project[] = [
     solutionEn: "We implemented a phased installation schedule focused on safety and efficiency. We used smart control systems to optimize passenger flow.",
     resultsAr: "تم تركيب جميع المصاعد في الموقع المحدد مع تشغيل فعال وضمان 5 سنوات.",
     resultsEn: "All elevators installed on schedule with efficient operation and 5-year warranty.",
-    image: "/images/projects/riyadh-mall.jpg",
+    image: "/images/hero-elevator.jpg",
   },
   {
     slug: "jeddah-hotel-elevators-escalators",
@@ -58,7 +60,7 @@ export const projects: Project[] = [
     solutionEn: "We used the best technology and equipment from leading international manufacturers with a specialized technical team.",
     resultsAr: "تم الانتهاء من جميع التركيبات بنجاح مع تقييم 5 نجوم من العميل وضمان 7 سنوات.",
     resultsEn: "All installations completed successfully with 5-star client rating and 7-year warranty.",
-    image: "/images/projects/jeddah-hotel.jpg",
+    image: "/images/products/montanari-escalator.jpg",
   },
   {
     slug: "dammam-metro-station-escalators",
@@ -78,7 +80,7 @@ export const projects: Project[] = [
     solutionEn: "We used energy-efficient escalators with smart sensors that stop movement when not in use.",
     resultsAr: "توفير 40% من استهلاك الطاقة مع ضمان خدمة موثوقة 24/7.",
     resultsEn: "40% energy savings with reliable 24/7 service guarantee.",
-    image: "/images/projects/dammam-metro.jpg",
+    image: "/images/hero-escalator.jpg",
   },
   {
     slug: "riyadh-hospital-maintenance",
@@ -98,7 +100,7 @@ export const projects: Project[] = [
     solutionEn: "We implemented a night maintenance schedule and quick installations to minimize impact on medical services.",
     resultsAr: "تحسين أداء المصاعد بنسبة 60% وتقليل أعطالها بنسبة 75%.",
     resultsEn: "60% improvement in elevator performance and 75% reduction in breakdowns.",
-    image: "/images/projects/riyadh-hospital.jpg",
+    image: "/images/products/mona-elevator.jpg",
   },
   {
     slug: "jeddah-security-systems",
@@ -118,7 +120,7 @@ export const projects: Project[] = [
     solutionEn: "We used intelligent and secure solutions with installation during limited hours and complete technical support.",
     resultsAr: "نظام أمان متكامل مع مراقبة 24/7 وتحكم بالوصول الذكي.",
     resultsEn: "Integrated security system with 24/7 monitoring and smart access control.",
-    image: "/images/projects/jeddah-office.jpg",
+    image: "/images/hero-security.jpg",
   },
   {
     slug: "dammam-inspection-certification",
@@ -138,7 +140,7 @@ export const projects: Project[] = [
     solutionEn: "We used advanced inspection equipment and internationally certified team with full safety compliance.",
     resultsAr: "حصول جميع المصاعد على شهادات دولية معترف بها وتقارير فنية شاملة.",
     resultsEn: "All elevators obtained recognized international certifications and comprehensive technical reports.",
-    image: "/images/projects/dammam-oil.jpg",
+    image: "/images/products/sicor-elevator.jpg",
   },
 ]
 
@@ -156,4 +158,27 @@ export function getProjectsByService(serviceSlug: string): Project[] {
 
 export function getProjectTitle(project: Project, locale: string): string {
   return locale === "ar" ? project.titleAr : project.titleEn
+}
+
+export function withProjectGallery(project: Project): Project {
+  const gallery = Array.from(
+    new Set(
+      [project.image, ...(project.gallery ?? [])].filter(
+        (image): image is string => typeof image === "string" && image.length > 0
+      )
+    )
+  )
+
+  return {
+    ...project,
+    gallery: gallery.length > 0 ? gallery : [project.image],
+    galleryLayout:
+      project.galleryLayout === "uniform-grid" || project.galleryLayout === "stacked"
+        ? project.galleryLayout
+        : "featured-grid",
+  }
+}
+
+export function withProjectGalleryList(items: Project[]): Project[] {
+  return items.map(withProjectGallery)
 }

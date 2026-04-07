@@ -3,6 +3,7 @@ import { CheckCircle2, Clock, MessageSquare, DollarSign } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { type Locale, getDictionary } from "@/lib/i18n"
 import { QuoteForm } from "@/components/forms/quote-form"
+import { readServices } from "@/lib/data/services-store"
 
 export async function generateMetadata({
   params,
@@ -16,8 +17,8 @@ export async function generateMetadata({
     title: dict.meta.quoteTitle,
     description:
       locale === "ar"
-        ? "اطلب عرض سعر مخصص من هويست لخدمات الرفع الثقيل وتأجير الرافعات - استجابة خلال 24 ساعة"
-        : "Request a custom quote from Hoist for heavy lifting and crane rental services - 24-hour response",
+        ? "اطلب عرض سعر مخصص من هويست إنفينيتي لخدمات المصاعد والسلالم المتحركة وأنظمة الأمان"
+        : "Request a custom quote from Hoist Infinity for elevator, escalator, and security system services",
     alternates: {
       canonical: `https://hoist-t.com/${locale}/quote`,
       languages: {
@@ -37,6 +38,7 @@ export default async function QuotePage({
 }) {
   const { locale } = await params
   const dict = await getDictionary(locale as Locale)
+  const services = readServices()
 
   const whyItems = [dict.quote.why1, dict.quote.why2, dict.quote.why3, dict.quote.why4]
 
@@ -61,7 +63,7 @@ export default async function QuotePage({
             <div className="lg:col-span-3">
               <Card>
                 <CardContent className="p-8">
-                  <QuoteForm locale={locale as Locale} dict={dict} />
+                  <QuoteForm locale={locale as Locale} dict={dict} services={services} />
                 </CardContent>
               </Card>
             </div>

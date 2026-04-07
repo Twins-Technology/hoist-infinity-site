@@ -1,10 +1,13 @@
 "use client"
 
 import { useRef, useEffect, useState } from "react"
+import { cities } from "@/lib/data/cities"
+import type { ResolvedHomepageSettings } from "@/lib/data/homepage-settings-schema"
 
 interface StatsCounterProps {
   locale?: string
   dict: Record<string, any>
+  content?: ResolvedHomepageSettings["stats"]
 }
 
 function useCountUp(target: number, duration = 2000) {
@@ -69,12 +72,12 @@ function StatItem({
   )
 }
 
-export function StatsCounter({ dict }: StatsCounterProps) {
-  const stats = [
+export function StatsCounter({ dict, content }: StatsCounterProps) {
+  const stats = content?.items ?? [
     { value: 15, suffix: "+", label: dict.stats.years },
     { value: 500, suffix: "+", label: dict.stats.projects },
     { value: 200, suffix: "+", label: dict.stats.clients },
-    { value: 3, suffix: "", label: dict.stats.cities },
+    { value: cities.length, suffix: "", label: dict.stats.cities },
   ]
 
   return (

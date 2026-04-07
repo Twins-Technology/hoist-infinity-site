@@ -1,18 +1,31 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, Container, Building2, Anchor, Truck, Settings, Wrench } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpDown,
+  Building2,
+  RefreshCw,
+  Settings,
+  ShieldCheck,
+  Wrench,
+  Zap,
+} from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { type Locale, getDictionary } from "@/lib/i18n"
-import { services } from "@/lib/data/services"
+import { readServices } from "@/lib/data/services-store"
 import { CtaBanner } from "@/components/sections/cta-banner"
 
+export const dynamic = "force-dynamic"
+
 const iconMap: Record<string, React.ElementType> = {
-  crane: Container,
   building: Building2,
-  anchor: Anchor,
-  truck: Truck,
-  settings: Settings,
+  stairs: ArrowUpDown,
   wrench: Wrench,
+  zap: Zap,
+  refresh: RefreshCw,
+  check: ShieldCheck,
 }
 
 export async function generateMetadata({
@@ -27,8 +40,8 @@ export async function generateMetadata({
     title: dict.meta.servicesTitle,
     description:
       locale === "ar"
-        ? "خدمات هويست الشاملة: تأجير رافعات، رفع ثقيل، نقل معدات، تركيب، صيانة وفحص في السعودية"
-        : "Hoist comprehensive services: crane rental, heavy lifting, equipment transport, installation, maintenance and inspection in Saudi Arabia",
+        ? "خدمات هويست إنفينيتي للمصاعد والسلالم المتحركة وأنظمة التيار المنخفض والأمان في السعودية"
+        : "Hoist Infinity elevator, escalator, low-current, and security system services in Saudi Arabia",
     alternates: {
       canonical: `https://hoist-t.com/${locale}/services`,
       languages: {
@@ -47,6 +60,7 @@ export default async function ServicesPage({
   const { locale } = await params
   const dict = await getDictionary(locale as Locale)
   const Arrow = locale === "ar" ? ArrowLeft : ArrowRight
+  const services = readServices()
 
   return (
     <>
@@ -74,10 +88,19 @@ export default async function ServicesPage({
 
               return (
                 <Link key={service.slug} href={`/${locale}/services/${service.slug}`}>
-                  <Card className="group h-full border-border hover:border-accent/50 hover:shadow-lg transition-all duration-300">
+                  <Card className="group h-full overflow-hidden border-border hover:border-accent/50 hover:shadow-lg transition-all duration-300">
                     <CardContent className="p-8 flex flex-col h-full">
-                      <div className="flex items-center justify-center w-14 h-14 rounded-lg bg-accent/10 mb-5 group-hover:bg-accent/20 transition-colors">
-                        <Icon className="w-7 h-7 text-accent" />
+                      <div className="relative mb-6 h-52 overflow-hidden rounded-2xl bg-muted">
+                        <Image
+                          src={service.image}
+                          alt={title}
+                          fill
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-primary/75 via-primary/15 to-transparent" />
+                        <div className="absolute start-4 top-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/92 text-accent shadow-sm backdrop-blur-sm">
+                          <Icon className="h-6 w-6" />
+                        </div>
                       </div>
                       <h2 className="text-xl font-semibold text-foreground mb-3">{title}</h2>
                       <p className="text-sm text-muted-foreground leading-relaxed flex-1 line-clamp-3">

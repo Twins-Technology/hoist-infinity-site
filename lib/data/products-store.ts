@@ -6,7 +6,11 @@
 
 import fs from "fs"
 import path from "path"
-import { mainCategories as staticCategories, type MainCategory } from "./products"
+import {
+  mainCategories as staticCategories,
+  type MainCategory,
+  withCategoryMedia,
+} from "./products"
 
 const DATA_FILE = path.join(process.cwd(), "public", "data", "products.json")
 
@@ -20,11 +24,22 @@ function ensureDataFile(): void {
 
 export function readCategories(): MainCategory[] {
   ensureDataFile()
-  const raw = fs.readFileSync(DATA_FILE, "utf-8")
-  return JSON.parse(raw) as MainCategory[]
+  try {
+    const raw = fs.readFileSync(DATA_FILE, "utf-8").trim()
+
+    if (!raw) {
+      writeCategories(staticCategories)
+      return withCategoryMedia(staticCategories)
+    }
+
+    return withCategoryMedia(JSON.parse(raw) as MainCategory[])
+  } catch {
+    writeCategories(staticCategories)
+    return withCategoryMedia(staticCategories)
+  }
 }
 
 export function writeCategories(categories: MainCategory[]): void {
   ensureDataFile()
-  fs.writeFileSync(DATA_FILE, JSON.stringify(categories, null, 2), "utf-8")
+  fs.writeFileSync(DATA_FILE, JSON.stringify(withCategoryMedia(categories), null, 2), "utf-8")
 }
