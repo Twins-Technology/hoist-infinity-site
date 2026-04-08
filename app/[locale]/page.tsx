@@ -12,6 +12,7 @@ import { CityCards } from "@/components/sections/city-cards"
 import { CtaBanner } from "@/components/sections/cta-banner"
 import { Faq, getFaqItems } from "@/components/sections/faq"
 import { BranchesMap } from "@/components/sections/branches-map"
+import { HomeBeforeFooterBanner } from "@/components/sections/home-before-footer-banner"
 import { JsonLd, getOrganizationSchema, getFaqSchema } from "@/components/seo/json-ld"
 import { SectionReveal } from "@/components/ui/section-reveal"
 import { readManagedCities } from "@/lib/data/site-settings-store"
@@ -195,6 +196,9 @@ export default async function HomePage({
           </SectionReveal>
         )
       })}
+      <SectionReveal delay={320} variant="panel">
+        <HomeBeforeFooterBanner locale={locale as Locale} />
+      </SectionReveal>
     </>
   )
 }
