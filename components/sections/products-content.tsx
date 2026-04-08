@@ -133,14 +133,19 @@ export function ProductsContent({ locale, dict, categories }: ProductsContentPro
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative min-h-[38vh] flex items-center justify-center pt-20 bg-gray-50 border-b border-gray-200">
-        <div className="relative z-10 mx-auto max-w-7xl px-4 lg:px-8 py-16 text-center">
-          <h1 className="text-5xl font-bold text-gray-900 sm:text-6xl text-balance leading-tight">
-            {dict.products?.title ?? (isArabic ? "منتجاتنا" : "Our Products")}
-          </h1>
-          <p className="mt-5 mx-auto max-w-2xl text-lg text-gray-500 leading-relaxed text-pretty">
-            {dict.products?.subtitle ?? (isArabic ? "اكتشف مجموعتنا الكاملة من المنتجات" : "Explore our complete product range")}
-          </p>
+      <section className="bg-gray-50 border-b border-gray-200 pt-16 pb-8 md:pt-20 md:pb-10">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
+          <div className="relative overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
+            <div className="relative aspect-[16/7] w-full">
+              <Image
+                src="/images/homepage/home-before-footer-banner.png"
+                alt={isArabic ? "بانر حلول هويست إنفينيتي" : "Hoist Infinity solutions banner"}
+                fill
+                className="object-cover object-center"
+                priority
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -252,12 +257,14 @@ export function ProductsContent({ locale, dict, categories }: ProductsContentPro
           {/* ── LEVEL 2: Sub Categories ── */}
           {activeMain && !activeSub && selectedMain && (
             <div className="animate-in fade-in duration-300">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
-                {isArabic ? selectedMain.nameAr : selectedMain.nameEn}
-              </h2>
-              <p className="text-gray-500 mb-12">
-                {isArabic ? selectedMain.descriptionAr : selectedMain.descriptionEn}
-              </p>
+              <>
+                <h2 className="text-3xl font-bold text-gray-900 mb-3">
+                  {isArabic ? selectedMain.nameAr : selectedMain.nameEn}
+                </h2>
+                <p className="text-gray-500 mb-12">
+                  {isArabic ? selectedMain.descriptionAr : selectedMain.descriptionEn}
+                </p>
+              </>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {selectedMain.subCategories.map((sub) => {
@@ -293,7 +300,7 @@ export function ProductsContent({ locale, dict, categories }: ProductsContentPro
                           {sub.products.length} {isArabic ? "منتج" : "products"}
                         </p>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent group-hover:gap-2 transition-all">
-                          {isArabic ? "عرض المنتجات" : "View products"}
+                          {isArabic ? "استكشاف" : "Explore"}
                           <ChevronRight className="w-3.5 h-3.5" />
                         </span>
                       </div>

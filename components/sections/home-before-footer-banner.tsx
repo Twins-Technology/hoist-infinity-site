@@ -16,11 +16,6 @@ export function HomeBeforeFooterBanner({ locale }: HomeBeforeFooterBannerProps) 
   const [isPressed, setIsPressed] = useState(false)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
 
-  const interactionLabel =
-    locale === "ar"
-      ? "حرّك المؤشر أو اضغط لتفعيل حركة العرض"
-      : "Move the mouse over the image or click to trigger animation"
-
   const transformStyle = useMemo<CSSProperties>(() => {
     const scale = isPressed ? 0.992 : isPinned ? 1.02 : 1
 
@@ -60,7 +55,7 @@ export function HomeBeforeFooterBanner({ locale }: HomeBeforeFooterBannerProps) 
               setIsPressed(false)
             }}
             className="group block w-full rounded-[1.5rem] text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-            aria-label={interactionLabel}
+            aria-label="Interactive homepage banner"
           >
             <div
               style={transformStyle}
@@ -91,8 +86,7 @@ export function HomeBeforeFooterBanner({ locale }: HomeBeforeFooterBannerProps) 
             </div>
           </button>
 
-          <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            {interactionLabel}
+          <p className="mt-4 text-center text-xs font-medium tracking-[0.18em] text-muted-foreground">
           </p>
         </div>
       </div>

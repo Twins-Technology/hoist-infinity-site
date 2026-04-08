@@ -35,11 +35,11 @@ export function CompanyOverview({ locale, dict, content }: CompanyOverviewProps)
   return (
     <section className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
-          <div className="order-2 lg:order-1">
-            <div className="relative pb-8 sm:pb-10">
-              <div className="relative overflow-hidden rounded-[2rem] border border-border/80 bg-secondary/50 p-3 shadow-[0_28px_80px_-40px_rgba(15,23,42,0.45)]">
-                <div className="relative aspect-[5/4] overflow-hidden rounded-[1.6rem] bg-secondary">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-stretch lg:gap-16">
+          <div className="order-2 lg:order-1 lg:flex">
+            <div className="relative pb-8 sm:pb-10 lg:h-full lg:w-full lg:pb-0">
+              <div className="relative overflow-hidden rounded-[2rem] border border-border/80 bg-secondary/50 p-3 shadow-[0_28px_80px_-40px_rgba(15,23,42,0.45)] lg:h-full">
+                <div className="relative aspect-[5/4] overflow-hidden rounded-[1.6rem] bg-secondary lg:h-full lg:aspect-auto">
                   <Image
                     src={content?.imageSrc ?? "/images/hero-elevator.jpg"}
                     alt={content?.imageAlt ?? dict.aboutBlock.imageAlt}
@@ -70,7 +70,7 @@ export function CompanyOverview({ locale, dict, content }: CompanyOverviewProps)
                 </div>
               </div>
 
-              <div className="absolute bottom-0 right-4 rounded-[1.7rem] bg-primary px-6 py-5 text-primary-foreground shadow-[0_24px_60px_-30px_rgba(3,89,74,0.95)] sm:right-6 sm:px-8">
+              <div className="absolute bottom-0 right-4 rounded-[1.7rem] bg-primary px-6 py-5 text-primary-foreground shadow-[0_24px_60px_-30px_rgba(3,89,74,0.95)] sm:right-6 sm:px-8 lg:bottom-6">
                 <p className="text-4xl font-extrabold leading-none text-white">
                   {content?.satisfactionValue ?? dict.aboutBlock.satisfactionValue}
                 </p>
