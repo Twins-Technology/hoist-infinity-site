@@ -63,7 +63,7 @@ export default async function AdminLoginPage({
               alt="Hoist Infinity"
               width={64}
               height={64}
-              className="w-16 h-16 object-contain"
+              className="object-contain"
               priority
             />
             <div className="mt-5 w-12 h-12 rounded-full bg-[#b5b83515] flex items-center justify-center">

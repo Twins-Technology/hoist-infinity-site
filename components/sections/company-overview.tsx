@@ -56,7 +56,7 @@ export function CompanyOverview({ locale, dict, content }: CompanyOverviewProps)
                       alt="Hoist Infinity"
                       width={28}
                       height={28}
-                      className="h-7 w-7 object-contain"
+                      className="object-contain"
                     />
                   </div>
                   <div>

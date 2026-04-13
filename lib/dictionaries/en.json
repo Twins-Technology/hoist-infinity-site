@@ -6,6 +6,7 @@
     "servicesTitle": "Hoist Infinity | Elevator & Escalator Services",
     "projectsTitle": "Hoist Infinity | Our Projects",
     "productsTitle": "Hoist Infinity | Products & Brands",
+    "cabinViewerTitle": "Hoist Infinity | 3D Cabin Viewer",
     "aboutTitle": "Hoist Infinity | About Us",
     "contactTitle": "Hoist Infinity | Contact Us",
     "quoteTitle": "Hoist Infinity | Request a Quote"
@@ -15,6 +16,7 @@
     "services": "Services",
     "projects": "Projects",
     "products": "Products",
+    "cabin3d": "3D Cabin",
     "about": "About",
     "contact": "Contact",
     "quote": "Get a Quote",
@@ -217,6 +219,29 @@
     "hoursLabel": "Working hours",
     "openMap": "Open in Maps"
   },
+  "cabinViewer": {
+    "metaDescription": "A full-screen 3D cabin viewer for Hoist Infinity models with preloaded assets, model switching, and immersive exploration.",
+    "backToSite": "Back to Website",
+    "manageViewer": "Manage Viewer",
+    "openAdminManager": "Open Admin Manager",
+    "pauseRotation": "Pause Rotation",
+    "startRotation": "Start Rotation",
+    "enterFullscreen": "Fullscreen",
+    "exitFullscreen": "Exit Fullscreen",
+    "filesReady": "files ready",
+    "currentSelection": "Current Selection",
+    "modelLoadError": "This 3D file could not be rendered in the viewer. Check the source path and dependent assets.",
+    "webglUnavailable": "3D rendering is unavailable in this browser environment because WebGL is disabled. Enable hardware acceleration or use a different browser/device.",
+    "modelRailEyebrow": "Curated Models",
+    "modelRailTitle": "Cabin Library",
+    "modelRailSubtitle": "Switch between uploaded cabin files. Each model is fully loaded before the immersive viewer opens.",
+    "viewerHintTitle": "Viewer Notes",
+    "viewerHintBody": "Use the model list to change cabins. Drag to orbit, scroll to zoom, and use the control pills above for fullscreen or rotation.",
+    "loadingAllAssets": "Loading all 3D assets",
+    "readyBadge": "Ready",
+    "failedBadge": "Skipped",
+    "openFile": "Open File"
+  },
   "certificatesSlider": {
     "badge": "Our Certifications",
     "title": "Certifications that reinforce our quality commitment",
@@ -397,10 +422,11 @@
     "catalogButton": "Cataloge Download"
   },
   "footer": {
-    "description": "Hoist Infinity - Elevators, Escalators & Building Systems - Your trusted partner in Saudi Arabia",
+    "description": "Hoist Infinity - Elevators, Escalators & Building Systems Your trusted partner in Saudi Arabia",
     "quickLinks": "Quick Links",
     "ourServices": "Our Services",
     "contactUs": "Contact Us",
+    "qrCode": "Our QR Code",
     "rights": "All rights reserved",
     "privacy": "Privacy Policy",
     "terms": "Terms & Conditions",

@@ -33,7 +33,7 @@ export function BranchesMap({ locale, dict, cities, content }: BranchesMapProps)
   const selectedHours = locale === "ar" ? selectedBranch.hoursAr : selectedBranch.hoursEn
 
   return (
-    <section className="bg-secondary/35 py-20">
+    <section className="relative overflow-visible bg-secondary/35 py-20 lg:pb-36">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold text-foreground lg:text-4xl text-balance">
@@ -44,8 +44,8 @@ export function BranchesMap({ locale, dict, cities, content }: BranchesMapProps)
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(340px,0.9fr)] lg:items-start">
-          <div className="overflow-hidden rounded-[2rem] border border-border/70 bg-white shadow-[0_24px_80px_-50px_rgba(15,23,42,0.5)]">
+        <div className="mt-12 grid gap-8 lg:mt-16 lg:translate-y-12 lg:grid-cols-2 lg:items-stretch">
+          <div className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-border/70 bg-white shadow-[0_34px_100px_-52px_rgba(0,0,0,0.58)]">
             <div className="border-b border-border/70 px-6 py-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 {cities.map((city) => {
@@ -75,8 +75,8 @@ export function BranchesMap({ locale, dict, cities, content }: BranchesMapProps)
               </div>
             </div>
 
-            <div className="p-6">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-primary/10 bg-[radial-gradient(circle_at_top_right,_rgba(181,184,53,0.14),_transparent_32%),linear-gradient(180deg,_#f8f7f0_0%,_#edf5f1_100%)]">
+            <div className="flex flex-1 p-6">
+              <div className="relative min-h-[420px] flex-1 overflow-hidden rounded-[1.75rem] border border-primary/10 bg-[radial-gradient(circle_at_top_right,_rgba(181,184,53,0.14),_transparent_32%),linear-gradient(180deg,_#f8f7f0_0%,_#edf5f1_100%)]">
                 <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(2,83,71,0.08)_1px,transparent_1px)] [background-size:18px_18px]" />
                 <svg
                   viewBox="0 0 660 520"
@@ -211,8 +211,8 @@ export function BranchesMap({ locale, dict, cities, content }: BranchesMapProps)
             </div>
           </div>
 
-          <div>
-            <div className="rounded-[2rem] border border-border/70 bg-white p-6 shadow-[0_24px_80px_-50px_rgba(15,23,42,0.5)]">
+          <div className="flex">
+            <div className="flex h-full w-full flex-col rounded-[2rem] border border-border/70 bg-white p-6 shadow-[0_34px_100px_-52px_rgba(0,0,0,0.58)]">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
                   <Building2 className="h-6 w-6" />
@@ -313,7 +313,7 @@ export function BranchesMap({ locale, dict, cities, content }: BranchesMapProps)
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3 pt-2 lg:mt-auto">
                 <a
                   href={selectedBranch.mapUrl}
                   target="_blank"

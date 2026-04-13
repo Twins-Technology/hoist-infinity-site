@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 import {
+  Box,
   LayoutDashboard,
   Package,
   FolderTree,
@@ -44,6 +45,11 @@ const navItems = [
     icon: Wrench,
   },
   {
+    label: "3D Cabin",
+    href: "/admin/cabin-viewer",
+    icon: Box,
+  },
+  {
     label: "Homepage",
     href: "/admin/homepage",
     icon: MonitorCog,
@@ -67,7 +73,7 @@ export function AdminSidebar() {
           alt="Hoist Infinity"
           width={36}
           height={36}
-          className="w-9 h-9 object-contain"
+          className="object-contain"
         />
         <div className="min-w-0">
           <p className="text-sm font-bold text-gray-900 truncate">Hoist Infinity</p>

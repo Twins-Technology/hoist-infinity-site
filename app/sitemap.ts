@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "",
     "/services",
+    "/3d-cabin",
     "/projects",
     "/about",
     "/contact",

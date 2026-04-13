@@ -13,13 +13,13 @@ function ensureDataFile() {
   }
 }
 
-function mergeCityWithDefaults(city: Partial<City>, fallback: City): City {
+function mergeCityWithDefaults(city: Partial<City> | undefined, fallback: City): City {
   return {
     ...fallback,
     ...city,
     mapPosition: {
       ...fallback.mapPosition,
-      ...(city.mapPosition ?? {}),
+      ...(city?.mapPosition ?? {}),
     },
   }
 }

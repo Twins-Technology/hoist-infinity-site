@@ -2,7 +2,7 @@
 
 import useSWR from "swr"
 import Link from "next/link"
-import { FolderTree, Package, Layers, ArrowRight, Settings, MonitorCog, BriefcaseBusiness, Wrench } from "lucide-react"
+import { FolderTree, Package, Layers, ArrowRight, Settings, MonitorCog, BriefcaseBusiness, Wrench, Box } from "lucide-react"
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
@@ -37,6 +37,7 @@ const quickLinks = [
   { label: "Manage Products", href: "/admin/products", icon: Package, desc: "Add, edit or remove individual products" },
   { label: "Manage Projects", href: "/admin/projects", icon: BriefcaseBusiness, desc: "Edit project details, main image, and gallery images" },
   { label: "Manage Services", href: "/admin/services", icon: Wrench, desc: "Add, edit or remove service pages used across the website" },
+  { label: "Manage 3D Cabin", href: "/admin/cabin-viewer", icon: Box, desc: "Upload 3D cabin files, posters, runtime defaults, and splash copy" },
   { label: "Manage Homepage", href: "/admin/homepage", icon: MonitorCog, desc: "Edit hero, counters, certificates, and other homepage sections" },
   { label: "Manage Settings", href: "/admin/settings", icon: Settings, desc: "Edit branch details, maps, contact image, and contact info" },
 ]

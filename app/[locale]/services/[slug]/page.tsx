@@ -2,7 +2,20 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, CheckCircle2, Shield, MapPin } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpDown,
+  Building2,
+  CheckCircle2,
+  MapPin,
+  RefreshCw,
+  Settings,
+  Shield,
+  ShieldCheck,
+  Wrench,
+  Zap,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { type Locale, getDictionary } from "@/lib/i18n"
@@ -11,6 +24,15 @@ import { readProjectsByService } from "@/lib/data/projects-store"
 import { JsonLd, getServiceSchema } from "@/components/seo/json-ld"
 
 export const dynamic = "force-dynamic"
+
+const iconMap: Record<string, React.ElementType> = {
+  building: Building2,
+  stairs: ArrowUpDown,
+  wrench: Wrench,
+  zap: Zap,
+  refresh: RefreshCw,
+  check: ShieldCheck,
+}
 
 export async function generateStaticParams() {
   const params: { locale: string; slug: string }[] = []

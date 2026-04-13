@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import {
+  Box,
   BriefcaseBusiness,
   Download,
   Globe,
@@ -19,6 +20,7 @@ import {
   Settings,
   X,
 } from "lucide-react"
+import { BrandLockup } from "@/components/layout/brand-lockup"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import { getAlternateLocale, type Locale } from "@/lib/i18n"
 
@@ -56,13 +58,14 @@ export function Header({ locale, dict }: HeaderProps) {
     { href: `/${locale}`, label: dict.nav.home, icon: Home },
     { href: `/${locale}/services`, label: dict.nav.services, icon: Settings },
     { href: `/${locale}/products`, label: dict.nav.products, icon: Package },
+    { href: `/${locale}/3d-cabin`, label: dict.nav.cabin3d, icon: Box },
     { href: `/${locale}/projects`, label: dict.nav.projects, icon: BriefcaseBusiness },
     { href: `/${locale}/about`, label: dict.nav.about, icon: Info },
     { href: `/${locale}/contact`, label: dict.nav.contact, icon: MapPin },
   ]
 
-  const mobilePanelPosition = locale === "ar" ? "right-0 rounded-l-[2rem]" : "left-0 rounded-r-[2rem]"
-  const mobilePanelAnimation = locale === "ar" ? "slide-in-from-right-10" : "slide-in-from-left-10"
+  const mobilePanelPosition = locale === "ar" ? "left-0 rounded-r-[2rem]" : "right-0 rounded-l-[2rem]"
+  const mobilePanelAnimation = locale === "ar" ? "slide-in-from-left-10" : "slide-in-from-right-10"
 
   return (
     <>
@@ -78,27 +81,23 @@ export function Header({ locale, dict }: HeaderProps) {
           {/* Logo Section */}
           <Link 
             href={`/${locale}`} 
-            className="order-2 lg:order-1 flex items-center gap-3 hover:opacity-85 transition-opacity flex-shrink-0"
+            className="order-1 lg:order-1 flex min-w-0 items-center gap-[2px] transition-opacity hover:opacity-85 sm:gap-[3px]"
           >
             <div className="relative">
               <Image
                 src="/images/logo.png"
                 alt="Hoist Infinity"
-                width={48}
-                height={48}
-                className="w-12 h-12 object-contain"
+                width={30}
+                height={30}
+                className="object-contain"
                 priority
               />
             </div>
-            <span
-              className={`hidden sm:block whitespace-nowrap leading-none ${
-                locale === "ar"
-                  ? "font-arabic text-[0.92rem] font-extrabold tracking-[0.015em] text-primary"
-                  : "text-[0.82rem] font-black uppercase tracking-[0.22em] text-primary"
-              }`}
-            >
-              {locale === "ar" ? "هويست إنفينيتي" : "HOIST INFINITY"}
-            </span>
+            <BrandLockup
+              locale={locale}
+              logoHeight={48}
+              className={locale === "ar" ? "[margin-inline-start:-8px] sm:[margin-inline-start:-10px]" : ""}
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -140,7 +139,7 @@ export function Header({ locale, dict }: HeaderProps) {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="order-1 lg:hidden inline-flex items-center justify-center h-12 w-12 rounded-2xl border border-white/70 bg-white/90 text-gray-700 shadow-sm backdrop-blur hover:bg-white transition-colors"
+            className="order-2 lg:hidden inline-flex items-center justify-center h-12 w-12 rounded-2xl border border-white/70 bg-white/90 text-gray-700 shadow-sm backdrop-blur hover:bg-white transition-colors"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -188,7 +187,7 @@ export function Header({ locale, dict }: HeaderProps) {
                   alt="Hoist Infinity"
                   width={36}
                   height={36}
-                  className="h-9 w-9 object-contain"
+                  className="object-contain"
                 />
               </div>
             </div>
@@ -264,7 +263,7 @@ export function Header({ locale, dict }: HeaderProps) {
                       alt="Hoist Infinity"
                       width={26}
                       height={26}
-                      className="h-[26px] w-[26px] object-contain"
+                      className="object-contain"
                     />
                   </div>
                   <div>

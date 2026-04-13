@@ -199,13 +199,7 @@ export default async function HomePage({
             >
               <HomeBeforeFooterBanner locale={locale as Locale} />
             </SectionReveal>,
-            <SectionReveal
-              key={sectionId}
-              delay={revealDelay}
-              variant={getRevealVariant(sectionId)}
-            >
-              {section}
-            </SectionReveal>,
+            <div key={sectionId}>{section}</div>,
           ]
         }
 
