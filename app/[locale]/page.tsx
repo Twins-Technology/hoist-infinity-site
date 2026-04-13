@@ -186,6 +186,29 @@ export default async function HomePage({
           return <div key={sectionId}>{section}</div>
         }
 
+        if (sectionId === "projects" || sectionId === "clients") {
+          return <div key={sectionId}>{section}</div>
+        }
+
+        if (sectionId === "branches") {
+          return [
+            <SectionReveal
+              key="home-banner-before-branches"
+              delay={Math.max(revealDelay - 40, 0)}
+              variant="panel"
+            >
+              <HomeBeforeFooterBanner locale={locale as Locale} />
+            </SectionReveal>,
+            <SectionReveal
+              key={sectionId}
+              delay={revealDelay}
+              variant={getRevealVariant(sectionId)}
+            >
+              {section}
+            </SectionReveal>,
+          ]
+        }
+
         return (
           <SectionReveal
             key={sectionId}
@@ -196,9 +219,6 @@ export default async function HomePage({
           </SectionReveal>
         )
       })}
-      <SectionReveal delay={320} variant="panel">
-        <HomeBeforeFooterBanner locale={locale as Locale} />
-      </SectionReveal>
     </>
   )
 }
