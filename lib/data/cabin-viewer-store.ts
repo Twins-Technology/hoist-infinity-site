@@ -1,7 +1,7 @@
 import fs from "fs"
 import path from "path"
+import { seedCabinViewerSettings } from "./data-seeds"
 import {
-  defaultCabinViewerSettings,
   type CabinViewerModel,
   type CabinViewerSettings,
   type LocalizedText,
@@ -13,7 +13,7 @@ function ensureDataFile() {
   const dir = path.dirname(DATA_FILE)
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
   if (!fs.existsSync(DATA_FILE)) {
-    fs.writeFileSync(DATA_FILE, JSON.stringify(defaultCabinViewerSettings, null, 2), "utf-8")
+    fs.writeFileSync(DATA_FILE, JSON.stringify(seedCabinViewerSettings, null, 2), "utf-8")
   }
 }
 
@@ -94,23 +94,23 @@ function normalizeSettings(input: Partial<CabinViewerSettings> | null | undefine
       : (models[0]?.id ?? "")
 
   return {
-    eyebrow: normalizeLocalizedText(next.eyebrow, defaultCabinViewerSettings.eyebrow),
-    title: normalizeLocalizedText(next.title, defaultCabinViewerSettings.title),
-    subtitle: normalizeLocalizedText(next.subtitle, defaultCabinViewerSettings.subtitle),
-    splashTitle: normalizeLocalizedText(next.splashTitle, defaultCabinViewerSettings.splashTitle),
-    splashSubtitle: normalizeLocalizedText(next.splashSubtitle, defaultCabinViewerSettings.splashSubtitle),
-    emptyTitle: normalizeLocalizedText(next.emptyTitle, defaultCabinViewerSettings.emptyTitle),
-    emptySubtitle: normalizeLocalizedText(next.emptySubtitle, defaultCabinViewerSettings.emptySubtitle),
+    eyebrow: normalizeLocalizedText(next.eyebrow, seedCabinViewerSettings.eyebrow),
+    title: normalizeLocalizedText(next.title, seedCabinViewerSettings.title),
+    subtitle: normalizeLocalizedText(next.subtitle, seedCabinViewerSettings.subtitle),
+    splashTitle: normalizeLocalizedText(next.splashTitle, seedCabinViewerSettings.splashTitle),
+    splashSubtitle: normalizeLocalizedText(next.splashSubtitle, seedCabinViewerSettings.splashSubtitle),
+    emptyTitle: normalizeLocalizedText(next.emptyTitle, seedCabinViewerSettings.emptyTitle),
+    emptySubtitle: normalizeLocalizedText(next.emptySubtitle, seedCabinViewerSettings.emptySubtitle),
     defaultModelId,
-    autoRotate: typeof next.autoRotate === "boolean" ? next.autoRotate : defaultCabinViewerSettings.autoRotate,
+    autoRotate: typeof next.autoRotate === "boolean" ? next.autoRotate : seedCabinViewerSettings.autoRotate,
     cameraControls:
       typeof next.cameraControls === "boolean"
         ? next.cameraControls
-        : defaultCabinViewerSettings.cameraControls,
-    exposure: clampNumber(next.exposure, defaultCabinViewerSettings.exposure, 0.4, 2.4),
+        : seedCabinViewerSettings.cameraControls,
+    exposure: clampNumber(next.exposure, seedCabinViewerSettings.exposure, 0.4, 2.4),
     shadowIntensity: clampNumber(
       next.shadowIntensity,
-      defaultCabinViewerSettings.shadowIntensity,
+      seedCabinViewerSettings.shadowIntensity,
       0,
       2
     ),
@@ -125,12 +125,12 @@ export function readCabinViewerSettings(): CabinViewerSettings {
     const raw = fs.readFileSync(DATA_FILE, "utf-8").trim()
 
     if (!raw) {
-      return writeCabinViewerSettings(defaultCabinViewerSettings)
+      return writeCabinViewerSettings(seedCabinViewerSettings)
     }
 
     return normalizeSettings(JSON.parse(raw) as Partial<CabinViewerSettings>)
   } catch {
-    return writeCabinViewerSettings(defaultCabinViewerSettings)
+    return writeCabinViewerSettings(seedCabinViewerSettings)
   }
 }
 

@@ -96,11 +96,11 @@ export default async function QuotePage({
                     {locale === "ar" ? "تفضل بالاتصال المباشر" : "Prefer to call directly?"}
                   </h3>
                   <a
-                    href="tel:+966110000000"
+                    href="tel:+966920034029"
                     className="text-accent font-bold text-xl hover:underline"
                     dir="ltr"
                   >
-                    +966 11 000 0000
+                    +966 920 034 029
                   </a>
                   <p className="text-primary-foreground/60 text-sm mt-2">
                     {locale === "ar" ? "متاحون على مدار الساعة" : "Available 24/7"}

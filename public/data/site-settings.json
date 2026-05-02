@@ -1,8 +1,8 @@
 {
-  "contactHeroImage": "/images/hero-elevator.jpg",
+  "contactHeroImage": "/uploads/contact/1776859914314-6e1fa7a0-gold-cabin.png",
   "contactPhone": "920034029",
   "contactEmail": "info@hoist-t.com",
-  "whatsappNumber": "966548764412",
+  "whatsappNumber": "00966562455538",
   "cities": [
     {
       "slug": "riyadh",
@@ -10,19 +10,19 @@
       "nameEn": "Riyadh",
       "descriptionAr": "مقرنا الرئيسي في العاصمة الرياض. نخدم مشاريع المباني السكنية والتجارية والفندقية في منطقة الرياض ووسط المملكة بحلول المصاعد والسلالم المتحركة وأنظمة الأمان.",
       "descriptionEn": "Our headquarters in the capital Riyadh. We serve residential, commercial, and hospitality projects across the Riyadh region with elevator, escalator, and security system solutions.",
-      "phone": "+966 54 8764412",
-      "addressAr": "طريق الملك فهد، حي العليا، الرياض 12211",
-      "addressEn": "King Fahd Road, Olaya District, Riyadh 12211",
+      "phone": "+966112873724",
+      "addressAr": "طريق الامام سعود بن عبد العزيز بن محمد، المروج، الرياض 12284، المملكة العربية السعودية",
+      "addressEn": "Imam Saud Bin Abdul Aziz Bin Mohammed Road, Al Muruj, Riyadh 12284, Kingdom of Saudi Arabia",
       "regionAr": "الرياض والمنطقة الوسطى",
       "regionEn": "Riyadh and the Central Region",
-      "hoursAr": "الأحد - الخميس | 8:00 ص - 5:00 م",
-      "hoursEn": "Sun - Thu | 8:00 AM - 5:00 PM",
+      "hoursAr": "السبت - الخميس | 8:00 ص - 5:00 م",
+      "hoursEn": "Sat - Thu | 8:00 AM - 5:00 PM",
       "isHeadquarters": true,
       "mapPosition": {
         "x": 55,
         "y": 48
       },
-      "mapUrl": "https://maps.google.com/?q=24.7136,46.6753"
+      "mapUrl": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d28986.669187547624!2d46.68693081611329!3d24.74974699297879!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2efd6b5bcc7d5f%3A0x1268cf7a731e3405!2z2LTYsdmD2Kkg2YfZiNmK2LPYqiDYp9mG2YHZitmG2YrYqtmKIC0gSG9pc3QgSW5maW5pdHkgQ29tcGFueSAoINmF2LXYp9i52K8g2YfZiNiz2KogSG9pc3QgRWxldmF0b3IgKQ!5e0!3m2!1sar!2ssa!4v1777190994641!5m2!1sar!2ssa\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>"
     },
     {
       "slug": "jeddah",
@@ -30,19 +30,19 @@
       "nameEn": "Jeddah",
       "descriptionAr": "فرعنا في جدة يغطي المنطقة الغربية بالكامل. نقدم خدمات توريد وتركيب وصيانة المصاعد والسلالم المتحركة وأنظمة الأمان للمشاريع السكنية والتجارية والفندقية.",
       "descriptionEn": "Our Jeddah branch covers the entire Western Region. We provide elevator, escalator, maintenance, and security system services for residential, commercial, and hospitality projects.",
-      "phone": "+966 12 000 0000",
-      "addressAr": "طريق المدينة المنورة، حي الروضة، جدة 23432",
-      "addressEn": "Madinah Road, Al Rawdah District, Jeddah 23432",
+      "phone": "+966122600411",
+      "addressAr": "ذو النورين، الشرفية، جدة 22230، المملكة العربية السعودية",
+      "addressEn": "Dhu Al-Nurayn, Al-Sharafiyah, Jeddah 22230, Kingdom of Saudi Arabia",
       "regionAr": "جدة والمنطقة الغربية",
       "regionEn": "Jeddah and the Western Region",
-      "hoursAr": "الأحد - الخميس | 8:00 ص - 5:00 م",
-      "hoursEn": "Sun - Thu | 8:00 AM - 5:00 PM",
+      "hoursAr": "السبت - الخميس | 8:00 ص - 5:00 م",
+      "hoursEn": "Sat - Thu | 8:00 AM - 5:00 PM",
       "isHeadquarters": false,
       "mapPosition": {
         "x": 36,
         "y": 58
       },
-      "mapUrl": "https://maps.google.com/?q=21.5169,39.2192"
+      "mapUrl": "https://maps.app.goo.gl/q5xxQ3YHoGU1WWRr8"
     },
     {
       "slug": "dammam",
@@ -50,19 +50,19 @@
       "nameEn": "Dammam",
       "descriptionAr": "فرعنا في الدمام يخدم المنطقة الشرقية بالكامل. متخصصون في المصاعد والسلالم المتحركة وأنظمة الأمان للمجمعات التجارية والمباني الصناعية والمنشآت الحساسة.",
       "descriptionEn": "Our Dammam branch serves the entire Eastern Province. We specialize in elevator, escalator, and security system solutions for commercial complexes, industrial buildings, and sensitive facilities.",
-      "phone": "+966 13 000 0000",
-      "addressAr": "طريق الملك سعود، حي الفيصلية، الدمام 32241",
-      "addressEn": "King Saud Road, Al Faisaliyah District, Dammam 32241",
+      "phone": "+966138151436",
+      "addressAr": "طريق الملك فهد، غيرناطة، الدمام 32254، المملكة العربية السعودية",
+      "addressEn": "King Fahd Road, Granada, Dammam 32254, Saudi Arabia",
       "regionAr": "الدمام والمنطقة الشرقية",
       "regionEn": "Dammam and the Eastern Province",
-      "hoursAr": "الأحد - الخميس | 8:00 ص - 5:00 م",
-      "hoursEn": "Sun - Thu | 8:00 AM - 5:00 PM",
+      "hoursAr": "السبت - الخميس | 8:00 ص - 5:00 م",
+      "hoursEn": "Sat - Thu | 8:00 AM - 5:00 PM",
       "isHeadquarters": false,
       "mapPosition": {
         "x": 74,
         "y": 47
       },
-      "mapUrl": "https://maps.google.com/?q=26.3927,49.9777"
+      "mapUrl": "https://maps.app.goo.gl/XCQnzG2MDY36jm7H7"
     },
     {
       "slug": "qassim",
@@ -75,14 +75,14 @@
       "addressEn": "King Abdulaziz Road, Al Nahdah District, Buraydah 52367",
       "regionAr": "القصيم وشمال المنطقة الوسطى",
       "regionEn": "Qassim and the North-Central Region",
-      "hoursAr": "الأحد - الخميس | 8:00 ص - 5:00 م",
-      "hoursEn": "Sun - Thu | 8:00 AM - 5:00 PM",
+      "hoursAr": "السبت - الخميس | 8:00 ص - 5:00 م",
+      "hoursEn": "Sat - Thu | 8:00 AM - 5:00 PM",
       "isHeadquarters": false,
       "mapPosition": {
         "x": 48,
         "y": 34
       },
-      "mapUrl": "https://maps.google.com/?q=26.3260,43.9750"
+      "mapUrl": "https://maps.google.com/?q=24.7516177,46.6550018"
     }
   ]
 }

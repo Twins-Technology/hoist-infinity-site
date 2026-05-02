@@ -12,6 +12,7 @@ import {
   Settings,
   Wrench,
   BriefcaseBusiness,
+  Info,
   ChevronRight,
   ExternalLink,
   LogOut,
@@ -53,6 +54,11 @@ const navItems = [
     label: "Homepage",
     href: "/admin/homepage",
     icon: MonitorCog,
+  },
+  {
+    label: "About",
+    href: "/admin/about",
+    icon: Info,
   },
   {
     label: "Settings",

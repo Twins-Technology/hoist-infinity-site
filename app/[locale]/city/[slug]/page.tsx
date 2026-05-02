@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Phone, MapPin, Mail, Briefcase, Calendar } from 
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { type Locale, getDictionary, locales } from "@/lib/i18n"
-import { cities, getCityEmbedMapUrl } from "@/lib/data/cities"
+import { cities, getCityEmbedMapUrl, getCityMapHref } from "@/lib/data/cities"
 import { getManagedCityBySlug, readSiteSettings } from "@/lib/data/site-settings-store"
 import { readServices } from "@/lib/data/services-store"
 import { readProjectsByCity } from "@/lib/data/projects-store"
@@ -212,7 +212,7 @@ export default async function CityPage({
               title={cityMapTitle}
               subtitle={address}
               embedUrl={getCityEmbedMapUrl(city)}
-              mapUrl={city.mapUrl}
+              mapUrl={getCityMapHref(city)}
               actionLabel={dict.contact.openMap}
             />
           </div>

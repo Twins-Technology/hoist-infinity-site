@@ -1,5 +1,6 @@
 import fs from "fs"
 import path from "path"
+import { seedHomepageSettings } from "./data-seeds"
 import {
   defaultHomepageSettings,
   defaultHomepageSectionOrder,
@@ -14,12 +15,13 @@ import {
 } from "./homepage-settings-schema"
 
 const DATA_FILE = path.join(process.cwd(), "public", "data", "homepage-settings.json")
+const homepageFallbackSettings = normalizeHomepageSettings(seedHomepageSettings)
 
 function ensureDataFile() {
   const dir = path.dirname(DATA_FILE)
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
   if (!fs.existsSync(DATA_FILE)) {
-    fs.writeFileSync(DATA_FILE, JSON.stringify(defaultHomepageSettings, null, 2), "utf-8")
+    fs.writeFileSync(DATA_FILE, JSON.stringify(seedHomepageSettings, null, 2), "utf-8")
   }
 }
 
@@ -48,6 +50,7 @@ function mergeSlide(input: Partial<HomepageSlide> | undefined, fallback: Homepag
 
 function getHeroSlideFallback(index: number): HomepageSlide {
   return (
+    seedHomepageSettings.hero.slides[index] ??
     defaultHomepageSettings.hero.slides[index] ?? {
       type: "image",
       src: "/images/hero-elevator.jpg",
@@ -104,6 +107,7 @@ function mergeClient(input: Partial<HomepageClient> | undefined, fallback: Homep
 
 function getClientFallback(index: number): HomepageClient {
   return (
+    seedHomepageSettings.clients.cards[index] ??
     defaultHomepageSettings.clients.cards[index] ?? {
       name: {
         ar: `عميل ${index + 1}`,
@@ -155,143 +159,143 @@ function normalizeHomepageSettings(input: Partial<HomepageSettings> | undefined)
   return {
     sectionOrder: normalizeHomepageSectionOrder(next.sectionOrder),
     hero: {
-      ctaPrimary: mergeLocalized(next.hero?.ctaPrimary, defaultHomepageSettings.hero.ctaPrimary),
-      ctaSecondary: mergeLocalized(next.hero?.ctaSecondary, defaultHomepageSettings.hero.ctaSecondary),
-      phoneNumber: next.hero?.phoneNumber ?? defaultHomepageSettings.hero.phoneNumber,
+      ctaPrimary: mergeLocalized(next.hero?.ctaPrimary, seedHomepageSettings.hero.ctaPrimary),
+      ctaSecondary: mergeLocalized(next.hero?.ctaSecondary, seedHomepageSettings.hero.ctaSecondary),
+      phoneNumber: next.hero?.phoneNumber ?? seedHomepageSettings.hero.phoneNumber,
       slides: normalizeHeroSlides(next.hero?.slides),
     },
     stats: {
-      items: defaultHomepageSettings.stats.items.map((item, index) =>
+      items: seedHomepageSettings.stats.items.map((item, index) =>
         mergeStat(next.stats?.items?.[index], item),
       ),
     },
     overview: {
-      badge: mergeLocalized(next.overview?.badge, defaultHomepageSettings.overview.badge),
-      title: mergeLocalized(next.overview?.title, defaultHomepageSettings.overview.title),
-      description: mergeLocalized(next.overview?.description, defaultHomepageSettings.overview.description),
-      imageAlt: mergeLocalized(next.overview?.imageAlt, defaultHomepageSettings.overview.imageAlt),
-      imageSrc: next.overview?.imageSrc ?? defaultHomepageSettings.overview.imageSrc,
-      imageTagline: mergeLocalized(next.overview?.imageTagline, defaultHomepageSettings.overview.imageTagline),
-      satisfactionValue: next.overview?.satisfactionValue ?? defaultHomepageSettings.overview.satisfactionValue,
+      badge: mergeLocalized(next.overview?.badge, seedHomepageSettings.overview.badge),
+      title: mergeLocalized(next.overview?.title, seedHomepageSettings.overview.title),
+      description: mergeLocalized(next.overview?.description, seedHomepageSettings.overview.description),
+      imageAlt: mergeLocalized(next.overview?.imageAlt, seedHomepageSettings.overview.imageAlt),
+      imageSrc: next.overview?.imageSrc ?? seedHomepageSettings.overview.imageSrc,
+      imageTagline: mergeLocalized(next.overview?.imageTagline, seedHomepageSettings.overview.imageTagline),
+      satisfactionValue: next.overview?.satisfactionValue ?? seedHomepageSettings.overview.satisfactionValue,
       satisfactionLabel: mergeLocalized(
         next.overview?.satisfactionLabel,
-        defaultHomepageSettings.overview.satisfactionLabel,
+        seedHomepageSettings.overview.satisfactionLabel,
       ),
-      items: defaultHomepageSettings.overview.items.map((item, index) =>
+      items: seedHomepageSettings.overview.items.map((item, index) =>
         mergeInfoItem(next.overview?.items?.[index], item),
       ),
     },
     whyChooseUs: {
-      title: mergeLocalized(next.whyChooseUs?.title, defaultHomepageSettings.whyChooseUs.title),
-      items: defaultHomepageSettings.whyChooseUs.items.map((item, index) =>
+      title: mergeLocalized(next.whyChooseUs?.title, seedHomepageSettings.whyChooseUs.title),
+      items: seedHomepageSettings.whyChooseUs.items.map((item, index) =>
         mergeInfoItem(next.whyChooseUs?.items?.[index], item),
       ),
     },
     certificates: {
-      badge: mergeLocalized(next.certificates?.badge, defaultHomepageSettings.certificates.badge),
-      title: mergeLocalized(next.certificates?.title, defaultHomepageSettings.certificates.title),
-      description: mergeLocalized(next.certificates?.description, defaultHomepageSettings.certificates.description),
-      certBadge: mergeLocalized(next.certificates?.certBadge, defaultHomepageSettings.certificates.certBadge),
+      badge: mergeLocalized(next.certificates?.badge, seedHomepageSettings.certificates.badge),
+      title: mergeLocalized(next.certificates?.title, seedHomepageSettings.certificates.title),
+      description: mergeLocalized(next.certificates?.description, seedHomepageSettings.certificates.description),
+      certBadge: mergeLocalized(next.certificates?.certBadge, seedHomepageSettings.certificates.certBadge),
       verifiedLabel: mergeLocalized(
         next.certificates?.verifiedLabel,
-        defaultHomepageSettings.certificates.verifiedLabel,
+        seedHomepageSettings.certificates.verifiedLabel,
       ),
       autoPlayMs:
         typeof next.certificates?.autoPlayMs === "number"
           ? next.certificates.autoPlayMs
-          : defaultHomepageSettings.certificates.autoPlayMs,
-      cards: defaultHomepageSettings.certificates.cards.map((card, index) =>
+          : seedHomepageSettings.certificates.autoPlayMs,
+      cards: seedHomepageSettings.certificates.cards.map((card, index) =>
         mergeCertificate(next.certificates?.cards?.[index], card),
       ),
     },
     clients: {
-      badge: mergeLocalized(next.clients?.badge, defaultHomepageSettings.clients.badge),
-      title: mergeLocalized(next.clients?.title, defaultHomepageSettings.clients.title),
-      description: mergeLocalized(next.clients?.description, defaultHomepageSettings.clients.description),
+      badge: mergeLocalized(next.clients?.badge, seedHomepageSettings.clients.badge),
+      title: mergeLocalized(next.clients?.title, seedHomepageSettings.clients.title),
+      description: mergeLocalized(next.clients?.description, seedHomepageSettings.clients.description),
       autoPlayMs:
         typeof next.clients?.autoPlayMs === "number"
           ? next.clients.autoPlayMs
-          : defaultHomepageSettings.clients.autoPlayMs,
+          : seedHomepageSettings.clients.autoPlayMs,
       cards: normalizeClientCards(next.clients?.cards),
     },
     sections: {
       services: {
-        title: mergeLocalized(next.sections?.services?.title, defaultHomepageSettings.sections.services.title),
+        title: mergeLocalized(next.sections?.services?.title, seedHomepageSettings.sections.services.title),
         subtitle: mergeLocalized(
           next.sections?.services?.subtitle,
-          defaultHomepageSettings.sections.services.subtitle,
+          seedHomepageSettings.sections.services.subtitle,
         ),
         learnMore: mergeLocalized(
           next.sections?.services?.learnMore,
-          defaultHomepageSettings.sections.services.learnMore,
+          seedHomepageSettings.sections.services.learnMore,
         ),
       },
       projects: {
-        title: mergeLocalized(next.sections?.projects?.title, defaultHomepageSettings.sections.projects.title),
+        title: mergeLocalized(next.sections?.projects?.title, seedHomepageSettings.sections.projects.title),
         subtitle: mergeLocalized(
           next.sections?.projects?.subtitle,
-          defaultHomepageSettings.sections.projects.subtitle,
+          seedHomepageSettings.sections.projects.subtitle,
         ),
         viewProject: mergeLocalized(
           next.sections?.projects?.viewProject,
-          defaultHomepageSettings.sections.projects.viewProject,
+          seedHomepageSettings.sections.projects.viewProject,
         ),
         allProjects: mergeLocalized(
           next.sections?.projects?.allProjects,
-          defaultHomepageSettings.sections.projects.allProjects,
+          seedHomepageSettings.sections.projects.allProjects,
         ),
       },
       cities: {
-        title: mergeLocalized(next.sections?.cities?.title, defaultHomepageSettings.sections.cities.title),
+        title: mergeLocalized(next.sections?.cities?.title, seedHomepageSettings.sections.cities.title),
         subtitle: mergeLocalized(
           next.sections?.cities?.subtitle,
-          defaultHomepageSettings.sections.cities.subtitle,
+          seedHomepageSettings.sections.cities.subtitle,
         ),
         viewCity: mergeLocalized(
           next.sections?.cities?.viewCity,
-          defaultHomepageSettings.sections.cities.viewCity,
+          seedHomepageSettings.sections.cities.viewCity,
         ),
       },
       branches: {
-        title: mergeLocalized(next.sections?.branches?.title, defaultHomepageSettings.sections.branches.title),
+        title: mergeLocalized(next.sections?.branches?.title, seedHomepageSettings.sections.branches.title),
         subtitle: mergeLocalized(
           next.sections?.branches?.subtitle,
-          defaultHomepageSettings.sections.branches.subtitle,
+          seedHomepageSettings.sections.branches.subtitle,
         ),
         mapHint: mergeLocalized(
           next.sections?.branches?.mapHint,
-          defaultHomepageSettings.sections.branches.mapHint,
+          seedHomepageSettings.sections.branches.mapHint,
         ),
         mainBadge: mergeLocalized(
           next.sections?.branches?.mainBadge,
-          defaultHomepageSettings.sections.branches.mainBadge,
+          seedHomepageSettings.sections.branches.mainBadge,
         ),
         branchBadge: mergeLocalized(
           next.sections?.branches?.branchBadge,
-          defaultHomepageSettings.sections.branches.branchBadge,
+          seedHomepageSettings.sections.branches.branchBadge,
         ),
         regionLabel: mergeLocalized(
           next.sections?.branches?.regionLabel,
-          defaultHomepageSettings.sections.branches.regionLabel,
+          seedHomepageSettings.sections.branches.regionLabel,
         ),
         hoursLabel: mergeLocalized(
           next.sections?.branches?.hoursLabel,
-          defaultHomepageSettings.sections.branches.hoursLabel,
+          seedHomepageSettings.sections.branches.hoursLabel,
         ),
         openMap: mergeLocalized(
           next.sections?.branches?.openMap,
-          defaultHomepageSettings.sections.branches.openMap,
+          seedHomepageSettings.sections.branches.openMap,
         ),
       },
       cta: {
-        title: mergeLocalized(next.sections?.cta?.title, defaultHomepageSettings.sections.cta.title),
-        subtitle: mergeLocalized(next.sections?.cta?.subtitle, defaultHomepageSettings.sections.cta.subtitle),
-        button: mergeLocalized(next.sections?.cta?.button, defaultHomepageSettings.sections.cta.button),
+        title: mergeLocalized(next.sections?.cta?.title, seedHomepageSettings.sections.cta.title),
+        subtitle: mergeLocalized(next.sections?.cta?.subtitle, seedHomepageSettings.sections.cta.subtitle),
+        button: mergeLocalized(next.sections?.cta?.button, seedHomepageSettings.sections.cta.button),
       },
       faq: {
-        title: mergeLocalized(next.sections?.faq?.title, defaultHomepageSettings.sections.faq.title),
-        subtitle: mergeLocalized(next.sections?.faq?.subtitle, defaultHomepageSettings.sections.faq.subtitle),
-        items: defaultHomepageSettings.sections.faq.items.map((item, index) => ({
+        title: mergeLocalized(next.sections?.faq?.title, seedHomepageSettings.sections.faq.title),
+        subtitle: mergeLocalized(next.sections?.faq?.subtitle, seedHomepageSettings.sections.faq.subtitle),
+        items: seedHomepageSettings.sections.faq.items.map((item, index) => ({
           question: mergeLocalized(next.sections?.faq?.items?.[index]?.question, item.question),
           answer: mergeLocalized(next.sections?.faq?.items?.[index]?.answer, item.answer),
         })),
@@ -306,12 +310,12 @@ export function readHomepageSettings(): HomepageSettings {
     const raw = fs.readFileSync(DATA_FILE, "utf-8").trim()
 
     if (!raw) {
-      return writeHomepageSettings(defaultHomepageSettings)
+      return writeHomepageSettings(seedHomepageSettings)
     }
 
     return normalizeHomepageSettings(JSON.parse(raw) as Partial<HomepageSettings>)
   } catch {
-    return writeHomepageSettings(defaultHomepageSettings)
+    return writeHomepageSettings(seedHomepageSettings)
   }
 }
 

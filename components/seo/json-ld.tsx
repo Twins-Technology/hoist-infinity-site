@@ -34,7 +34,7 @@ export function getOrganizationSchema(locale: string) {
       addressCountry: "SA",
       addressLocality: locale === "ar" ? "الرياض" : "Riyadh",
     },
-    sameAs: ["https://wa.me/966110000000"],
+    sameAs: ["https://wa.me/966563114018"],
   }
 }
 

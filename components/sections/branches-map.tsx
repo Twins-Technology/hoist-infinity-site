@@ -11,7 +11,7 @@ import {
   Phone,
 } from "lucide-react"
 import type { Locale } from "@/lib/i18n"
-import type { City } from "@/lib/data/cities"
+import { getCityMapHref, type City } from "@/lib/data/cities"
 import type { ResolvedHomepageSettings } from "@/lib/data/homepage-settings-schema"
 
 interface BranchesMapProps {
@@ -315,7 +315,7 @@ export function BranchesMap({ locale, dict, cities, content }: BranchesMapProps)
 
               <div className="mt-6 flex flex-wrap gap-3 pt-2 lg:mt-auto">
                 <a
-                  href={selectedBranch.mapUrl}
+                  href={getCityMapHref(selectedBranch)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-2xl bg-accent px-5 py-3 text-sm font-bold text-primary shadow-sm transition-colors hover:bg-accent/90"

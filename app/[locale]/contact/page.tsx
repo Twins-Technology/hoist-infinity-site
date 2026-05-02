@@ -3,7 +3,7 @@ import Image from "next/image"
 import { Phone, Mail, MapPin } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { type Locale, getDictionary } from "@/lib/i18n"
-import { getCityEmbedMapUrl } from "@/lib/data/cities"
+import { getCityEmbedMapUrl, getCityMapHref } from "@/lib/data/cities"
 import { readSiteSettings } from "@/lib/data/site-settings-store"
 import { ContactForm } from "@/components/forms/contact-form"
 import { BranchLocationMap } from "@/components/sections/branch-location-map"
@@ -161,7 +161,7 @@ export default async function ContactPage({
                         title={`${dict.contact.mapLabel} ${name}`}
                         subtitle={address}
                         embedUrl={getCityEmbedMapUrl(city)}
-                        mapUrl={city.mapUrl}
+                        mapUrl={getCityMapHref(city)}
                         actionLabel={dict.contact.openMap}
                         className="mt-6"
                       />

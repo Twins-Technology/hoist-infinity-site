@@ -1,6 +1,7 @@
 import fs from "fs"
 import path from "path"
-import { services as staticServices, type Service } from "./services"
+import { seedServices } from "./data-seeds"
+import type { Service } from "./services"
 
 const DATA_FILE = path.join(process.cwd(), "public", "data", "services.json")
 
@@ -8,7 +9,7 @@ function ensureDataFile() {
   const dir = path.dirname(DATA_FILE)
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
   if (!fs.existsSync(DATA_FILE)) {
-    fs.writeFileSync(DATA_FILE, JSON.stringify(staticServices, null, 2), "utf-8")
+    fs.writeFileSync(DATA_FILE, JSON.stringify(seedServices, null, 2), "utf-8")
   }
 }
 
@@ -60,20 +61,20 @@ export function readServices(): Service[] {
     const raw = fs.readFileSync(DATA_FILE, "utf-8").trim()
 
     if (!raw) {
-      writeServices(staticServices)
-      return staticServices.map((service) => normalizeService(service))
+      writeServices(seedServices)
+      return seedServices.map((service) => normalizeService(service))
     }
 
     const parsed = JSON.parse(raw) as Partial<Service>[]
     if (!Array.isArray(parsed)) {
-      writeServices(staticServices)
-      return staticServices.map((service) => normalizeService(service))
+      writeServices(seedServices)
+      return seedServices.map((service) => normalizeService(service))
     }
 
     return parsed.map((service) => normalizeService(service))
   } catch {
-    writeServices(staticServices)
-    return staticServices.map((service) => normalizeService(service))
+    writeServices(seedServices)
+    return seedServices.map((service) => normalizeService(service))
   }
 }
 

@@ -121,11 +121,11 @@ export function Footer({ locale, dict }: FooterProps) {
               </h3>
               <div className="flex flex-col gap-3">
                 <a
-                  href="tel:+966548764412"
+                  href="tel:+966563114018"
                   className="flex items-center gap-2 text-[0.98rem] font-semibold text-primary-foreground/78 transition-colors hover:text-accent"
                 >
                   <Phone className="w-4 h-4 shrink-0" />
-                  <span dir="ltr">+966 54 876 4412</span>
+                  <span dir="ltr">+966 56 311 4018</span>
                 </a>
                 <a
                   href="tel:920034029"

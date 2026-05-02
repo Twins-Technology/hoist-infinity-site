@@ -1,7 +1,7 @@
 import fs from "fs"
 import path from "path"
+import { seedProjects } from "./data-seeds"
 import {
-  projects as staticProjects,
   type Project,
   withProjectGallery,
   withProjectGalleryList,
@@ -15,7 +15,7 @@ function ensureDataFile() {
   if (!fs.existsSync(DATA_FILE)) {
     fs.writeFileSync(
       DATA_FILE,
-      JSON.stringify(withProjectGalleryList(staticProjects), null, 2),
+      JSON.stringify(withProjectGalleryList(seedProjects), null, 2),
       "utf-8"
     )
   }
@@ -27,14 +27,14 @@ export function readProjects(): Project[] {
     const raw = fs.readFileSync(DATA_FILE, "utf-8").trim()
 
     if (!raw) {
-      writeProjects(staticProjects)
-      return withProjectGalleryList(staticProjects)
+      writeProjects(seedProjects)
+      return withProjectGalleryList(seedProjects)
     }
 
     return withProjectGalleryList(JSON.parse(raw) as Project[])
   } catch {
-    writeProjects(staticProjects)
-    return withProjectGalleryList(staticProjects)
+    writeProjects(seedProjects)
+    return withProjectGalleryList(seedProjects)
   }
 }
 

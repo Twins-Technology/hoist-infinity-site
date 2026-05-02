@@ -275,7 +275,7 @@ export const defaultHomepageSettings: HomepageSettings = {
   hero: {
     ctaPrimary: localize(ar.hero.cta1, en.hero.cta1),
     ctaSecondary: localize(ar.hero.cta2, en.hero.cta2),
-    phoneNumber: "+966110000000",
+    phoneNumber: "+966563114018",
     slides: [
       {
         type: "video",

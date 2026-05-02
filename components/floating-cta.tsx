@@ -12,7 +12,7 @@ export function FloatingCta({ locale }: FloatingCtaProps) {
   return (
     <div className="fixed bottom-6 z-50 flex flex-col gap-3 end-6">
       <a
-        href="https://wa.me/966110000000"
+        href="https://wa.me/966563114018"
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackWhatsAppClick()}
@@ -22,7 +22,7 @@ export function FloatingCta({ locale }: FloatingCtaProps) {
         <MessageCircle className="w-6 h-6" />
       </a>
       <a
-        href="tel:+966110000000"
+        href="tel:+966563114018"
         onClick={() => trackPhoneClick()}
         className="flex items-center justify-center w-14 h-14 rounded-full bg-accent text-accent-foreground shadow-lg hover:shadow-xl hover:scale-105 transition-all"
         aria-label={locale === "ar" ? "اتصل بنا" : "Call us"}

@@ -10,8 +10,8 @@ export interface SiteSettings {
 
 export const defaultSiteSettings: SiteSettings = {
   contactHeroImage: "/images/hero-elevator.jpg",
-  contactPhone: "+966 11 000 0000",
+  contactPhone: "920034029",
   contactEmail: "info@hoist-t.com",
-  whatsappNumber: "966110000000",
+  whatsappNumber: "966563114018",
   cities,
 }

@@ -98,11 +98,40 @@ export function getCityName(city: City, locale: string): string {
   return locale === "ar" ? city.nameAr : city.nameEn
 }
 
+function extractIframeSrc(value: string): string | null {
+  const match = value.match(/<iframe[^>]+src=["']([^"'<>]+)["']/i)
+  return match?.[1] ?? null
+}
+
+function parseMapUrl(value: string): URL | null {
+  const normalizedValue = extractIframeSrc(value.trim()) ?? value.trim()
+
+  try {
+    return new URL(normalizedValue)
+  } catch {
+    return null
+  }
+}
+
 export function getCityEmbedMapUrl(city: City): string {
-  const url = new URL(city.mapUrl)
+  const url = parseMapUrl(city.mapUrl)
+
+  if (!url) {
+    return "https://www.google.com/maps"
+  }
+
+  if (url.pathname.includes("/maps/embed")) {
+    return url.toString()
+  }
+
   url.searchParams.set("output", "embed")
   if (!url.searchParams.has("z")) {
     url.searchParams.set("z", "14")
   }
   return url.toString()
+}
+
+export function getCityMapHref(city: City): string {
+  const url = parseMapUrl(city.mapUrl)
+  return url?.toString() ?? "https://www.google.com/maps"
 }

@@ -161,39 +161,39 @@ export function Header({ locale, dict }: HeaderProps) {
           onClick={() => setMobileOpen(false)}
         />
         <aside
-          className={`absolute inset-y-0 ${mobilePanelPosition} flex h-[100dvh] w-[80vw] max-w-[23rem] flex-col overflow-hidden bg-white px-5 pb-5 pt-5 shadow-[0_24px_80px_-28px_rgba(15,23,42,0.5)] animate-in fade-in ${mobilePanelAnimation} duration-300`}
+          className={`absolute inset-y-0 ${mobilePanelPosition} flex h-[100dvh] w-[80vw] max-w-[23rem] flex-col overflow-y-auto overflow-x-hidden bg-white px-3.5 pb-3.5 pt-3.5 shadow-[0_24px_80px_-28px_rgba(15,23,42,0.5)] animate-in fade-in ${mobilePanelAnimation} duration-300`}
         >
           <div className="flex items-start justify-between">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-secondary text-primary shadow-sm transition-colors hover:bg-muted"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-secondary text-primary shadow-sm transition-colors hover:bg-muted"
               aria-label={locale === "ar" ? "إغلاق القائمة" : "Close menu"}
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <div className="text-right">
-                <h2 className="text-[1.8rem] font-extrabold leading-none text-primary">
+                <h2 className="text-[1.4rem] font-extrabold leading-none text-primary">
                   {locale === "ar" ? "القائمة" : "Menu"}
                 </h2>
-                <p className="mt-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-accent/80">
+                <p className="mt-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-accent/80">
                   Hoist Infinity
                 </p>
               </div>
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/10 ring-1 ring-accent/15">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent/10 ring-1 ring-accent/15">
                 <Image
                   src="/images/logo.png"
                   alt="Hoist Infinity"
-                  width={36}
-                  height={36}
+                  width={32}
+                  height={32}
                   className="object-contain"
                 />
               </div>
             </div>
           </div>
 
-          <nav className="mt-6 flex flex-col">
+          <nav className="mt-3 flex flex-col">
             {navLinks.map((link) => {
               const isActive = pathname === link.href
               const Icon = link.icon
@@ -203,7 +203,7 @@ export function Header({ locale, dict }: HeaderProps) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`group flex items-center justify-between border-b border-border/70 py-3.5 text-[0.98rem] font-semibold transition-all ${
+                  className={`group flex items-center justify-between border-b border-border/70 py-2 text-[0.88rem] font-semibold leading-tight transition-all ${
                     isActive
                       ? "text-accent"
                       : "text-primary hover:text-accent"
@@ -211,20 +211,20 @@ export function Header({ locale, dict }: HeaderProps) {
                 >
                   <span>{link.label}</span>
                   <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-2xl transition-colors ${
+                    className={`flex h-7 w-7 items-center justify-center rounded-xl transition-colors ${
                       isActive ? "bg-accent/12 text-accent" : "bg-secondary text-primary/60 group-hover:bg-secondary"
                     }`}
                   >
-                    <Icon className="h-[18px] w-[18px]" />
+                    <Icon className="h-3.5 w-3.5" />
                   </span>
                 </Link>
               )
             })}
           </nav>
 
-          <div className="mt-5 rounded-[1.5rem] border border-accent/15 bg-gradient-to-br from-accent/10 via-white to-secondary p-3.5 shadow-sm">
-            <div className="flex items-center gap-3">
-              <div className="relative h-12 w-12 overflow-hidden rounded-2xl bg-white ring-1 ring-accent/10">
+          <div className="mt-3 rounded-[1.2rem] border border-accent/15 bg-gradient-to-br from-accent/10 via-white to-secondary p-2.5 shadow-sm">
+            <div className="flex items-center gap-2.5">
+              <div className="relative h-10 w-10 overflow-hidden rounded-2xl bg-white ring-1 ring-accent/10">
                 <Image
                   src="/images/hero-elevator.jpg"
                   alt="Hoist Infinity"
@@ -233,81 +233,81 @@ export function Header({ locale, dict }: HeaderProps) {
                 />
               </div>
               <div>
-                <p className="text-[0.85rem] font-bold text-primary">
+                <p className="text-[0.76rem] font-bold text-primary">
                   {locale === "ar" ? "حلول مصاعد وسلالم متحركة" : "Elevator & Escalator Solutions"}
                 </p>
-                <p className="mt-1 text-[0.72rem] leading-5 text-muted-foreground">
+                <p className="mt-0.5 text-[0.64rem] leading-4 text-muted-foreground">
                   {locale === "ar"
                     ? "توريد وتركيب وصيانة باعتماد ألوان وهوية هويست إنفينيتي."
-                    : "Supply, installation, and maintenance with Hoist Infinity branding."}
+                    : "Supply, installation, and maintenance"}
                 </p>
               </div>
             </div>
           </div>
 
           <a
-            href="tel:+966110000000"
-            className="mt-5 flex items-center justify-center gap-3 rounded-2xl bg-accent px-4 py-3.5 text-base font-bold text-primary shadow-[0_18px_40px_-24px_rgba(183,148,24,1)] transition-transform hover:scale-[1.01]"
+            href="tel:+966563114018"
+            className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-accent px-3.5 py-2.5 text-[0.88rem] font-bold text-primary shadow-[0_18px_40px_-24px_rgba(183,148,24,1)] transition-transform hover:scale-[1.01]"
           >
-            <Phone className="h-[18px] w-[18px]" />
+            <Phone className="h-4 w-4" />
             {dict.nav.callUs}
           </a>
 
-          <div className="mt-auto pt-5">
-            <div className="border-t border-border/80 pt-4">
+          <div className="mt-auto pt-3">
+            <div className="border-t border-border/80 pt-2.5">
               <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent/10 ring-1 ring-accent/15">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-accent/10 ring-1 ring-accent/15">
                     <Image
                       src="/images/logo.png"
                       alt="Hoist Infinity"
-                      width={26}
-                      height={26}
+                      width={22}
+                      height={22}
                       className="object-contain"
                     />
                   </div>
                   <div>
-                    <p className="text-[0.82rem] font-bold text-primary">
+                    <p className="text-[0.74rem] font-bold text-primary">
                       {locale === "ar" ? "تابعنا وتواصل معنا" : "Stay Connected"}
                     </p>
-                    <p className="mt-0.5 text-[0.7rem] text-muted-foreground">
-                      {locale === "ar" ? "واتساب، البريد، وتبديل اللغة" : "WhatsApp, email, and language"}
+                    <p className="mt-0.5 text-[0.62rem] text-muted-foreground">
+                      {locale === "ar" ? "بوابتك نحو المستقبل" : "Your Future Gate"}
                     </p>
                   </div>
                 </div>
               </div>
-              <div className="mt-4 flex items-center justify-end gap-2.5">
+              <div className="mt-2.5 flex items-center justify-end gap-1.5">
                 <a
-                  href="https://wa.me/966110000000"
+                  href="https://wa.me/966562455538"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-sm transition-transform hover:scale-105"
+                  className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-sm transition-transform hover:scale-105"
                   aria-label={locale === "ar" ? "واتساب" : "WhatsApp"}
                 >
-                  <MessageCircle className="h-5 w-5" />
+                  <MessageCircle className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href="mailto:info@hoist-t.com"
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm transition-transform hover:scale-105"
+                  className="flex h-9 w-9 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm transition-transform hover:scale-105"
                   aria-label={locale === "ar" ? "البريد الإلكتروني" : "Email"}
                 >
-                  <Mail className="h-[18px] w-[18px]" />
+                  <Mail className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href={companyProfileHref}
                   download
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-primary shadow-sm transition-transform hover:scale-105"
+                  className="flex h-9 w-9 items-center justify-center rounded-2xl bg-accent text-primary shadow-sm transition-transform hover:scale-105"
                   aria-label={dict.nav.downloadProfile}
                 >
-                  <Download className="h-[18px] w-[18px]" />
+                  <Download className="h-3.5 w-3.5" />
                 </a>
                 <Link
                   href={altPath}
                   hrefLang={altLocale}
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-primary shadow-sm ring-1 ring-border transition-transform hover:scale-105"
+                  className="flex h-9 w-9 items-center justify-center rounded-2xl bg-secondary text-primary shadow-sm ring-1 ring-border transition-transform hover:scale-105"
                   aria-label={dict.nav.switchLang}
                 >
-                  <Globe className="h-[18px] w-[18px]" />
+                  <Globe className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>

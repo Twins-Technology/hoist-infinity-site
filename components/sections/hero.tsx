@@ -215,7 +215,7 @@ export function Hero({ locale, dict, content }: HeroProps) {
             size="lg"
             className="bg-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/40 font-semibold text-base px-8 py-6 border border-primary-foreground/20"
           >
-            <a href={`tel:${content?.phoneNumber ?? "+966110000000"}`}>
+            <a href={`tel:${content?.phoneNumber ?? "+96611563114018"}`}>
               <Phone className="w-4 h-4 me-2" />
               {content?.ctaSecondary ?? dict.hero.cta2}
             </a>
